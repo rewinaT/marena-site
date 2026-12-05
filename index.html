@@ -385,7 +385,10 @@
 
   .contact { position: relative; overflow: hidden; }
   .contact::before { content: ""; position: absolute; right: -160px; top: -160px; width: 460px; height: 460px; border: 5px solid rgba(127,178,234,.16); transform: rotate(45deg); animation: drift 14s ease-in-out infinite alternate; pointer-events: none; }
-  .contact .wrap { position: relative; }
+  .contact .wrap { position: relative; z-index: 2; }
+  .contact::before { z-index: 1; }
+  .aurora { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 1.4s; }
+  .aurora.on { opacity: 1; }
   .contact li a { display: inline-block; transition: transform .25s var(--ease), color .2s, border-color .2s; }
   .contact li a:hover { transform: translateX(6px); color: #a9cdf5; }
 
@@ -1098,6 +1101,89 @@ enquiry.addEventListener("submit", async e => {
     try { window.hcaptcha && hcaptcha.reset(); } catch (e) {} // each token works once
   }
 });
+
+// Living gradient behind the contact section: simplex-noise colour fields drawn with WebGL.
+// Without WebGL the section keeps its plain dark background.
+(function () {
+  const host = document.getElementById("contact"), cv = document.createElement("canvas");
+  const gl = cv.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power" });
+  if (!host || !gl) return;
+  const VS = "attribute vec2 position; varying vec2 vUv; void main(){ vUv = position * .5 + .5; gl_Position = vec4(position, 0., 1.); }";
+  const FS = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+varying vec2 vUv;
+uniform vec2 u_res;
+uniform float u_time;
+const vec3 BG = vec3(.063, .078, .094);  // ink
+const vec3 C0 = vec3(.118, .388, .690);  // Marena blue
+const vec3 C1 = vec3(.075, .267, .502);  // deep blue
+const vec3 C2 = vec3(.043, .165, .322);  // navy
+vec3 permute(vec3 x){ return mod(((x * 34.) + 1.) * x, 289.); }
+float snoise(vec2 v){
+  const vec4 C = vec4(.211324865405187, .366025403784439, -.577350269189626, .024390243902439);
+  vec2 i = floor(v + dot(v, C.yy)), x0 = v - i + dot(i, C.xx);
+  vec2 i1 = (x0.x > x0.y) ? vec2(1., 0.) : vec2(0., 1.);
+  vec4 x12 = x0.xyxy + C.xxzz; x12.xy -= i1;
+  i = mod(i, 289.);
+  vec3 p = permute(permute(i.y + vec3(0., i1.y, 1.)) + i.x + vec3(0., i1.x, 1.));
+  vec3 m = max(.5 - vec3(dot(x0, x0), dot(x12.xy, x12.xy), dot(x12.zw, x12.zw)), 0.);
+  m = m * m; m = m * m;
+  vec3 x = 2. * fract(p * C.www) - 1., h = abs(x) - .5, a0 = x - floor(x + .5);
+  m *= 1.79284291400159 - .85373472095314 * (a0 * a0 + h * h);
+  vec3 g; g.x = a0.x * x0.x + h.x * x0.y; g.yz = a0.yz * x12.xz + h.yz * x12.yw;
+  return 130. * dot(m, g);
+}
+void main(){
+  vec2 p = vUv - .5; p.x *= u_res.x / u_res.y;
+  float t = u_time * .1;
+  float n1 = snoise(p * .4 + vec2(t * .2, -t * .3));
+  float n2 = snoise(p * .55 + vec2(-t * .15, t * .25) + n1 * .25);
+  float n3 = snoise(p * .75 + vec2(t * .1, -t * .2) + n2 * .2);
+  vec3 col = BG;
+  col = mix(col, C0, smoothstep(-.2, .5, n1) * .55);
+  col = mix(col, C1, smoothstep(-.1, .6, n2) * .6);
+  col = mix(col, C2, smoothstep(-.3, .4, n3) * .55);
+  col = mix(col, BG, smoothstep(0., .7, n1 * n2) * .5);
+  float dist = length(vUv - .5) * 1.6;
+  col += C1 * smoothstep(.8, 0., dist) * .18;
+  col = mix(col * .5, col, 1. - smoothstep(.35, 1.2, dist));
+  gl_FragColor = vec4(col, 1.);
+}`;
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
+  const vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, FS);
+  if (!vs || !fs) return;
+  const prog = gl.createProgram();
+  gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, "position");
+  gl.enableVertexAttribArray(pos); gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uRes = gl.getUniformLocation(prog, "u_res"), uTime = gl.getUniformLocation(prog, "u_time");
+
+  cv.className = "aurora"; cv.setAttribute("aria-hidden", "true");
+  host.prepend(cv);
+  // the gradient is soft, so half resolution looks the same and stays cheap on modest phones and laptops
+  const draw = t => { gl.uniform2f(uRes, cv.width, cv.height); gl.uniform1f(uTime, t * 0.002); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
+  let raf = 0, last = 0, seen = false;
+  const frame = t => { raf = requestAnimationFrame(frame); if (t - last < 33) return; last = t; draw(t); };
+  const run = on => {
+    cancelAnimationFrame(raf); raf = 0;
+    if (on && !calm && !document.hidden) raf = requestAnimationFrame(frame);
+  };
+  new ResizeObserver(() => {
+    cv.width = Math.max(2, Math.round(host.clientWidth * 0.5)); cv.height = Math.max(2, Math.round(host.clientHeight * 0.5));
+    gl.viewport(0, 0, cv.width, cv.height); draw(last || 4000);
+  }).observe(host);
+  new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen) cv.classList.add("on"); run(seen); }, { rootMargin: "200px 0px" }).observe(host);
+  document.addEventListener("visibilitychange", () => run(seen));
+  cv.addEventListener("webglcontextlost", e => { e.preventDefault(); run(false); cv.classList.remove("on"); });
+})();
 
 // Active section in the nav
 const links = Object.fromEntries($$("nav a").map(a => [a.getAttribute("href").slice(1), a]));
