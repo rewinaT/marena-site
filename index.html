@@ -228,12 +228,44 @@
 
   h3.list-title { font-size: 22px; font-weight: 800; margin: 0 0 6px; }
   .list-note { color: var(--ink-soft); margin: 0 0 20px; font-size: 15.5px; }
-  .clients { list-style: none; margin: 0 0 64px; padding: 0; border-top: 2px solid var(--ink); }
+  /* Client lists as building cards */
+  .clients { list-style: none; margin: 0 0 64px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
   .clients:last-child { margin-bottom: 0; }
-  .clients li { display: grid; grid-template-columns: 1.3fr 1.2fr 1.4fr; gap: 24px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--line); }
-  .clients b { font-size: 18.5px; font-weight: 800; line-height: 1.35; }
-  .clients .where { color: var(--ink-soft); font-size: 15.5px; }
-  .clients .what { font-size: 15.5px; }
+  .clients li { position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); overflow: hidden; }
+  .clients li::after { content: ""; position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: var(--blue); transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s var(--ease); }
+  .clients li:hover::after { transform: scaleX(1); }
+  .cart { position: relative; flex: none; height: 108px; overflow: hidden; background: var(--blue-tint); color: var(--blue); --win: #fff;
+    background-image: linear-gradient(rgba(30,99,176,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(30,99,176,.08) 1px, transparent 1px); background-size: 100% 18px, 18px 100%; }
+  #current .cart { background: linear-gradient(135deg, var(--blue), var(--blue-deep)); color: #fff; --win: var(--blue); }
+  #current .cart::before { content: ""; position: absolute; top: 16px; left: 16px; width: 8px; height: 8px; border-radius: 50%; background: #7dffb0; animation: ping 2s infinite; }
+  .cart svg { position: absolute; left: 22px; bottom: 0; height: 84px; width: 126px; transform-origin: 50% 100%; transition: transform .5s var(--ease); }
+  .clients li:hover .cart svg { transform: scale(1.1); }
+  .cart em { position: absolute; top: 10px; right: 14px; font-style: normal; font-size: 34px; font-weight: 800; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px rgba(30,99,176,.4); transition: color .4s; }
+  #current .cart em { -webkit-text-stroke-color: rgba(255,255,255,.7); }
+  .clients li:hover .cart em { color: rgba(30,99,176,.4); }
+  #current li:hover .cart em { color: rgba(255,255,255,.7); }
+  .cart .spec { position: absolute; right: 14px; bottom: 12px; margin: 0; }
+  #current .cart .spec { background: #fff; color: var(--ink); }
+  .cbody { display: flex; flex-direction: column; gap: 6px; flex: 1; padding: 18px 20px 20px; }
+  .clients b { font-size: 18.5px; font-weight: 800; line-height: 1.3; transition: color .3s; }
+  .clients li:hover b { color: var(--blue); }
+  .clients .where { display: flex; align-items: baseline; gap: 8px; color: var(--ink-soft); font-size: 15px; }
+  .clients .where::before { content: ""; flex: none; width: 8px; height: 8px; background: var(--blue); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .clients .what { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-soft); }
+  .clients .where + .what { margin-top: auto; }
+  .cbody .where { margin-bottom: 10px; }
+  @media (max-width: 900px) { .clients { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+  @media (max-width: 600px) {
+    .clients { grid-template-columns: 1fr; }
+    .clients li { flex-direction: row; }
+    .cart { width: 96px; height: auto; min-height: 112px; }
+    .cart svg { left: 3px; height: 60px; width: 90px; }
+    .cart em { font-size: 22px; top: 8px; right: 8px; }
+    .cart .spec { left: 0; right: 0; bottom: 0; font-size: 11px; padding: 2px 6px; text-align: center; }
+    .cart:has(.spec) svg { bottom: 19px; }
+    #current .cart::before { top: 12px; left: 10px; }
+    .cbody { padding: 14px 16px 16px; }
+  }
   .spec { display: inline-block; font-weight: 700; font-size: 13px; letter-spacing: .04em; background: var(--ink); color: #fff; padding: 2px 9px; margin-right: 8px; font-family: "Archivo", sans-serif; }
 
   .contact { background: var(--ink); color: #fff; }
@@ -461,13 +493,10 @@
   .service li:hover::before { transform: translateX(4px); }
 
 
-  .clients li { transition: background .25s, padding .3s var(--ease), box-shadow .25s; }
-  .clients li:hover { background: var(--blue-tint); padding-left: 16px; padding-right: 8px; box-shadow: inset 4px 0 0 var(--blue); }
+  .clients li { transition: translate .35s var(--ease), box-shadow .35s, border-color .35s; }
+  .clients li:hover { translate: 0 -6px; box-shadow: 0 18px 36px rgba(11,42,82,.14); border-color: transparent; }
   .js .clients:not(.in) li { opacity: 0; }
   .js .clients.in li { animation: rise .6s var(--ease) both; animation-delay: calc(var(--i) * 55ms); }
-  .clients { position: relative; }
-  .clients::before { content: ""; position: absolute; left: 0; top: -2px; height: 2px; width: 100%; background: var(--blue); transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.1s var(--ease); }
-  .clients.in::before { transform: scaleX(1); }
 
   .contact { position: relative; overflow: hidden; }
   .contact::before { content: ""; position: absolute; right: -160px; top: -160px; width: 460px; height: 460px; border: 5px solid rgba(127,178,234,.16); transform: rotate(45deg); animation: drift 14s ease-in-out infinite alternate; pointer-events: none; }
@@ -588,7 +617,6 @@
     .gallery .t2, .gallery .g-cta { grid-column: 1 / 3; }
     .gallery .t1 figcaption { font-size: 23px; padding: 0 18px 18px; }
     .gallery .t1 .num { font-size: 48px; }
-    .clients li { grid-template-columns: 1fr; gap: 3px; }
     section { padding: 68px 0; }
   }
   @media (max-width: 480px) {
@@ -1065,18 +1093,32 @@ const PAST = [
   ["Atkilt Tera S.C. Market Centre", "አትክልት ተራ አክሲዮን ማህበር የገበያ ማዕከል", "Piassa, opposite Atkilt Tera", "ፒያሣ አትክልት ተራ ፊት ለፊት", "co", ""],
   ["Berhane Africa Mall", "ብርሃኔ አፍሪካ ሞል", "Opposite Bole Medhanialem Church", "ቦሌ መድኃኒአለም ቤ/ክ ፊት ለፊት", "cor", ""]
 ];
+// small flat building drawings for the client cards: mall, tower and office block
+const WIN = (x0, y0, cols, rows, dx, dy, w, h) => {
+  let o = "";
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) o += `<rect x="${x0 + c * dx}" y="${y0 + r * dy}" width="${w}" height="${h}"/>`;
+  return `<g fill="var(--win)" opacity=".85">${o}</g>`;
+};
+const BSVG = b => `<svg viewBox="0 0 120 80" aria-hidden="true" fill="currentColor">${b}</svg>`;
+const BICON = [
+  BSVG(`<rect x="12" y="34" width="96" height="46"/><rect x="6" y="28" width="108" height="8"/>${WIN(20, 42, 6, 1, 15, 0, 9, 10)}${WIN(20, 60, 2, 1, 15, 0, 9, 10)}${WIN(80, 60, 2, 1, 15, 0, 9, 10)}<rect x="52" y="58" width="16" height="22" fill="var(--win)" opacity=".85"/>`),
+  BSVG(`<rect x="42" y="4" width="36" height="76"/><rect x="22" y="52" width="76" height="28"/>${WIN(48, 10, 3, 5, 9, 8, 6, 4)}${WIN(28, 59, 7, 1, 10, 0, 6, 9)}`),
+  BSVG(`<rect x="20" y="26" width="34" height="54"/><rect x="60" y="10" width="40" height="70"/>${WIN(26, 32, 3, 5, 9, 9, 5, 5)}${WIN(66, 16, 4, 7, 8, 9, 5, 5)}`)
+];
 function renderList(id, rows, l) {
   const k = l === "am" ? 1 : 0, ul = document.getElementById(id);
   ul.textContent = "";
   rows.forEach((r, i) => {
     const li = document.createElement("li");
     li.style.setProperty("--i", i);
+    const art = document.createElement("div"); art.className = "cart";
+    art.innerHTML = BICON[r[4] === "c" || r[4] === "cc" ? 0 : r[4] === "co" ? 2 : 1] + "<em>" + String(i + 1).padStart(2, "0") + "</em>";
+    if (r[5]) { const s = document.createElement("span"); s.className = "spec"; s.textContent = r[5]; art.append(s); }
+    const body = document.createElement("div"); body.className = "cbody";
     const b = document.createElement("b"); b.textContent = r[k];
     const w = document.createElement("span"); w.className = "where"; w.textContent = r[2 + k];
-    const u = document.createElement("span"); u.className = "what";
-    if (r[5]) { const s = document.createElement("span"); s.className = "spec"; s.textContent = r[5]; u.append(s); }
-    u.append(USE[r[4]][k]);
-    li.append(b, w, u); ul.append(li);
+    const u = document.createElement("span"); u.className = "what"; u.textContent = USE[r[4]][k];
+    body.append(b, w, u); li.append(art, body); ul.append(li);
   });
 }
 function renderTicker(l) {
