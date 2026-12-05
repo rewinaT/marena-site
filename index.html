@@ -262,6 +262,13 @@
   .step::before { content: ""; position: absolute; left: 56px; right: 0; top: 27px; height: 2px; background: var(--line); transform-origin: 0 50%; transition: transform .9s var(--ease) calc(var(--d, 0ms) + .3s); }
   .step:last-child::before { display: none; }
   .js .step.reveal:not(.in)::before { transform: scaleX(0); }
+  .step .sart { height: 124px; margin-bottom: 22px; }
+  .step .sart svg { display: block; height: 100%; width: auto; max-width: 100%; }
+  .step::before { top: 173px; }
+  .sart .lift { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  .step:hover .sart .lift { transform: translateY(-5px); }
+  .sart .spin { transform-box: fill-box; transform-origin: center; transition: transform 1s cubic-bezier(.2,.7,.2,1); }
+  .step:hover .sart .spin { transform: rotate(135deg); }
   .step h3 { font-size: 20px; font-weight: 800; line-height: 1.3; margin: 24px 0 10px; }
   .step p { margin: 0; color: var(--ink-soft); font-size: 16px; }
 
@@ -490,8 +497,9 @@
     .steps { grid-template-columns: 1fr; }
     .step { display: grid; grid-template-columns: 56px 1fr; column-gap: 20px; padding: 0 0 32px; }
     .step:last-child { padding-bottom: 0; }
-    .step i { grid-row: 1 / 3; }
-    .step h3 { margin: 4px 0 8px; }
+    .step i { grid-row: 1 / 4; align-self: start; }
+    .step .sart { grid-column: 2; height: 104px; margin-bottom: 12px; }
+    .step h3 { margin: 0 0 8px; }
     .step h3, .step p { grid-column: 2; }
     .step::before { left: 27px; right: auto; top: 56px; bottom: 0; width: 2px; height: auto; transform-origin: 50% 0; }
     .js .step.reveal:not(.in)::before { transform: scaleY(0); }
@@ -693,10 +701,22 @@
       <h2 data-i18n="proc_title">Four steps from the first conversation to the work</h2>
       <p class="sub" data-i18n="proc_sub">This is what happens when you start working with us.</p>
       <ol class="steps">
-        <li class="step"><i aria-hidden="true">01</i><h3 data-i18n="p1_t">We meet</h3><p data-i18n="p1_d">Tell us about your building by phone, WhatsApp or the form. We arrange a meeting to understand what you need.</p></li>
-        <li class="step"><i aria-hidden="true">02</i><h3 data-i18n="p2_t">We study the building</h3><p data-i18n="p2_d">We survey local rents and the mix of businesses that suits the building, then present our proposal.</p></li>
-        <li class="step"><i aria-hidden="true">03</i><h3 data-i18n="p3_t">We sign an agreement</h3><p data-i18n="p3_d">You choose the services, for the whole building or part of it. The fee is agreed with you and we work under a signed agreement.</p></li>
-        <li class="step"><i aria-hidden="true">04</i><h3 data-i18n="p4_t">We do the work and follow up</h3><p data-i18n="p4_d">Our team organises, leases, sells or manages as agreed, and keeps checking that the work is delivered.</p></li>
+        <li class="step"><div class="sart"><svg viewBox="0 0 240 130" aria-hidden="true"><circle cx="120" cy="62" r="56" fill="#e9f1fa"/><ellipse cx="120" cy="119" rx="100" ry="7" fill="#d3e2f3"/>
+<rect x="50" y="22" width="50" height="96" rx="8" fill="#134480"/><rect x="55" y="32" width="40" height="70" fill="#cfe2f7"/><rect x="60" y="41" width="22" height="8" rx="4" fill="#1e63b0"/><rect x="68" y="55" width="22" height="8" rx="4" fill="#fff"/><rect x="60" y="69" width="18" height="8" rx="4" fill="#1e63b0"/><circle cx="75" cy="110" r="3" fill="#9cc3ee"/>
+<g class="lift"><rect x="118" y="24" width="80" height="44" rx="8" fill="#1e63b0"/><path d="M132 66l-6 16 20-16z" fill="#1e63b0"/><circle cx="143" cy="46" r="4.5" fill="#fff"/><circle cx="158" cy="46" r="4.5" fill="#fff"/><circle cx="173" cy="46" r="4.5" fill="#fff"/></g>
+<rect x="140" y="80" width="58" height="30" rx="7" fill="#f5a623"/><path d="M186 108l8 11-20-11z" fill="#f5a623"/><rect x="150" y="89" width="38" height="4" rx="2" fill="#fff"/><rect x="150" y="98" width="24" height="4" rx="2" fill="#fff"/></svg></div><i aria-hidden="true">01</i><h3 data-i18n="p1_t">We meet</h3><p data-i18n="p1_d">Tell us about your building by phone, WhatsApp or the form. We arrange a meeting to understand what you need.</p></li>
+        <li class="step"><div class="sart"><svg viewBox="0 0 240 130" aria-hidden="true"><defs><pattern id="win5" x="66" y="40" width="16" height="17" patternUnits="userSpaceOnUse"><rect width="9" height="10" fill="#9cc3ee"/></pattern></defs><circle cx="120" cy="62" r="56" fill="#e9f1fa"/><ellipse cx="120" cy="119" rx="100" ry="7" fill="#d3e2f3"/>
+<rect x="56" y="30" width="62" height="88" fill="#134480"/><rect x="50" y="24" width="74" height="8" fill="#0b2a52"/><rect x="66" y="40" width="42" height="61" fill="url(#win5)"/><rect x="82" y="57" width="9" height="10" fill="#f5a623"/><rect x="80" y="104" width="14" height="14" fill="#0b2a52"/>
+<g class="lift"><circle cx="146" cy="62" r="27" fill="#fff" stroke="#1e63b0" stroke-width="6"/><rect x="132" y="62" width="7" height="14" fill="#9cc3ee"/><rect x="143" y="54" width="7" height="22" fill="#1e63b0"/><rect x="154" y="46" width="7" height="30" fill="#f5a623"/><path d="M166 82l22 22" stroke="#1e63b0" stroke-width="9" stroke-linecap="round"/></g></svg></div><i aria-hidden="true">02</i><h3 data-i18n="p2_t">We study the building</h3><p data-i18n="p2_d">We survey local rents and the mix of businesses that suits the building, then present our proposal.</p></li>
+        <li class="step"><div class="sart"><svg viewBox="0 0 240 130" aria-hidden="true"><circle cx="120" cy="62" r="56" fill="#e9f1fa"/><ellipse cx="120" cy="119" rx="100" ry="7" fill="#d3e2f3"/>
+<rect x="66" y="16" width="84" height="102" fill="#fff" stroke="#134480" stroke-width="3.5"/><rect x="78" y="30" width="44" height="5" fill="#134480"/><rect x="78" y="44" width="60" height="3.5" fill="#9cc3ee"/><rect x="78" y="54" width="60" height="3.5" fill="#9cc3ee"/><rect x="78" y="64" width="42" height="3.5" fill="#9cc3ee"/>
+<path d="M78 98c6-12 9 7 15-2s7 5 16-5" fill="none" stroke="#1e63b0" stroke-width="3" stroke-linecap="round"/><rect x="78" y="104" width="34" height="2" fill="#134480"/>
+<circle cx="130" cy="96" r="12" fill="#f5a623"/><path d="M124 96l4.500 4.500 8-9" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="lift"><path d="M192 26l-44 58" stroke="#134480" stroke-width="11" stroke-linecap="round"/><path d="M192 26l-9 12" stroke="#f5a623" stroke-width="11" stroke-linecap="round"/><path d="M144.500 79.500l7.500 5.500-11 8z" fill="#0b2a52"/></g></svg></div><i aria-hidden="true">03</i><h3 data-i18n="p3_t">We sign an agreement</h3><p data-i18n="p3_d">You choose the services, for the whole building or part of it. The fee is agreed with you and we work under a signed agreement.</p></li>
+        <li class="step"><div class="sart"><svg viewBox="0 0 240 130" aria-hidden="true"><defs><pattern id="win6" x="54" y="38" width="16" height="17" patternUnits="userSpaceOnUse"><rect width="9" height="10" fill="#9cc3ee"/></pattern></defs><circle cx="120" cy="62" r="56" fill="#e9f1fa"/><ellipse cx="120" cy="119" rx="100" ry="7" fill="#d3e2f3"/>
+<rect x="46" y="28" width="58" height="90" fill="#134480"/><rect x="40" y="22" width="70" height="8" fill="#0b2a52"/><rect x="54" y="38" width="42" height="61" fill="url(#win6)"/><rect x="70" y="72" width="9" height="10" fill="#f5a623"/><rect x="68" y="104" width="14" height="14" fill="#0b2a52"/>
+<g class="lift"><rect x="126" y="34" width="62" height="76" fill="#fff" stroke="#134480" stroke-width="3.500"/><rect x="146" y="28" width="22" height="11" fill="#f5a623"/><path d="M135 56l4 4 7-8M135 73l4 4 7-8M135 90l4 4 7-8" fill="none" stroke="#1e63b0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="152" y="54" width="28" height="4" fill="#9cc3ee"/><rect x="152" y="71" width="22" height="4" fill="#9cc3ee"/><rect x="152" y="88" width="26" height="4" fill="#9cc3ee"/></g>
+<g class="spin"><circle cx="196" cy="106" r="12" fill="none" stroke="#f5a623" stroke-width="7" stroke-dasharray="4.710 4.710"/><circle cx="196" cy="106" r="10" fill="#f5a623"/><circle cx="196" cy="106" r="4" fill="#fff"/></g></svg></div><i aria-hidden="true">04</i><h3 data-i18n="p4_t">We do the work and follow up</h3><p data-i18n="p4_d">Our team organises, leases, sells or manages as agreed, and keeps checking that the work is delivered.</p></li>
       </ol>
     </div>
   </section>
