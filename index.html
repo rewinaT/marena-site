@@ -267,6 +267,13 @@
   .step::before { top: 173px; background: linear-gradient(var(--blue), var(--blue)) 0 0 / 0% 100% no-repeat var(--line); }
   /* Animated flow: the steps play one after another while the section is on screen */
   .step.done::before { background-size: 100% 100%; }
+  /* An elevator car rides the line from the active step to the next one */
+  .step::after { content: ""; position: absolute; left: 56px; top: 158px; width: 26px; height: 32px; opacity: 0; pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 32'%3E%3Crect x='1' y='1' width='24' height='30' rx='3' fill='%230b2a52'/%3E%3Crect x='9' y='3.500' width='8' height='3' rx='1.500' fill='%23f5a623'/%3E%3Crect x='4' y='9' width='8.300' height='19' fill='%239cc3ee'/%3E%3Crect x='13.700' y='9' width='8.300' height='19' fill='%239cc3ee'/%3E%3Crect x='4' y='9' width='8.300' height='5' fill='%23e9f1fa'/%3E%3Crect x='13.700' y='9' width='8.300' height='5' fill='%23e9f1fa'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .step:last-child::after { display: none; }
+  @keyframes liftx { 0% { left: 56px; opacity: 0; } 10% { opacity: 1; } 88% { opacity: 1; } 100% { left: calc(100% - 26px); opacity: 0; } }
+  @keyframes lifty { 0% { top: 56px; opacity: 0; } 10% { opacity: 1; } 88% { opacity: 1; } 100% { top: calc(100% - 32px); opacity: 0; } }
+  .step.on::after { animation: liftx 2.8s ease-in-out .3s both; }
   .step.on::before { background-size: 100% 100%; transition: transform .9s var(--ease), background-size 2.8s linear .3s; }
   .step.on i { background: var(--ink); transform: translateY(-4px); }
   .step.done i { background: var(--blue-deep); }
@@ -533,6 +540,8 @@
     .step::before { left: 27px; right: auto; top: 56px; bottom: 0; width: 2px; height: auto; transform-origin: 50% 0; }
     .js .step.reveal:not(.in)::before { transform: scaleY(0); }
     .step::before { background-size: 100% 0%; }
+    .step::after { left: 15px; top: 56px; }
+    .step.on::after { animation-name: lifty; }
     .faq { grid-template-columns: 1fr; gap: 36px; }
     .faq-head { position: static; }
     .faq summary { font-size: 17px; padding: 18px 2px; }
