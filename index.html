@@ -389,6 +389,16 @@
   .contact::before { z-index: 1; }
   .aurora { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 1.4s; }
   .aurora.on { opacity: 1; }
+  /* Dark hero to carry the gradient */
+  .hero { background: #0c1826; color: #fff; }
+  .hero .eyebrow { color: #7fb2ea; }
+  .hero .lede { color: #c9d3dd; }
+  .hero .btn.ghost { color: #fff; border-color: #fff; }
+  .hero .btn.ghost:hover { background: #fff; color: var(--ink); }
+  .hero .btn:focus-visible { outline-color: #7fb2ea; }
+  .hero::before { border-color: rgba(127,178,234,.18); z-index: 1; }
+  .hero::after { background: rgba(127,178,234,.09); z-index: 1; }
+  .hero-art::after { background: #fff; }
   .contact li a { display: inline-block; transition: transform .25s var(--ease), color .2s, border-color .2s; }
   .contact li a:hover { transform: translateX(6px); color: #a9cdf5; }
 
@@ -1102,10 +1112,10 @@ enquiry.addEventListener("submit", async e => {
   }
 });
 
-// Living gradient behind the contact section: simplex-noise colour fields drawn with WebGL.
-// Without WebGL the section keeps its plain dark background.
-(function () {
-  const host = document.getElementById("contact"), cv = document.createElement("canvas");
+// Living gradient behind the hero and the contact section: simplex-noise colour fields drawn with WebGL.
+// Without WebGL each keeps its plain dark background.
+function aurora(host) {
+  const cv = document.createElement("canvas");
   const gl = cv.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power" });
   if (!host || !gl) return;
   const VS = "attribute vec2 position; varying vec2 vUv; void main(){ vUv = position * .5 + .5; gl_Position = vec4(position, 0., 1.); }";
@@ -1183,7 +1193,9 @@ void main(){
   new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen) cv.classList.add("on"); run(seen); }, { rootMargin: "200px 0px" }).observe(host);
   document.addEventListener("visibilitychange", () => run(seen));
   cv.addEventListener("webglcontextlost", e => { e.preventDefault(); run(false); cv.classList.remove("on"); });
-})();
+}
+aurora(document.querySelector(".hero"));
+aurora(document.getElementById("contact"));
 
 // Active section in the nav
 const links = Object.fromEntries($$("nav a").map(a => [a.getAttribute("href").slice(1), a]));
