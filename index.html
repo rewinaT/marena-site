@@ -187,8 +187,21 @@
   .gallery figure.on { flex-grow: 6; cursor: default; }
   .gallery figure:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
   .gallery .t1 img { animation: none; }
-  .gallery figure:not(.on) img { filter: brightness(.72) saturate(.7); }
-  .gallery figure:not(.on):hover img { filter: brightness(.9) saturate(1); }
+  /* closed panels share one brand-blue tone; the open one shows its real colours inside a blueprint frame */
+  .gallery figure { background: #0b2a52; }
+  .gallery figure:not(.on) img { filter: grayscale(1) contrast(1.15) brightness(1.05); mix-blend-mode: luminosity; }
+  .gallery:hover figure.on:not(:hover) img { filter: saturate(.95); }
+  .gallery .tn { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(160deg, rgba(30,99,176,.55), rgba(11,42,82,.78)); mix-blend-mode: multiply; transition: opacity .5s; }
+  .gallery figure.on .tn { opacity: 0; }
+  .gallery .grid, .gallery .fr { position: absolute; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .4s; }
+  .gallery .grid { inset: 0; background: linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px) 0 0 / 100% 36px, linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px) 0 0 / 36px 100%; }
+  .gallery .fr { inset: 12px; border: 1px solid rgba(255,255,255,.55);
+    background: linear-gradient(#f5a623, #f5a623) 0 0 / 26px 3px no-repeat, linear-gradient(#f5a623, #f5a623) 0 0 / 3px 26px no-repeat, linear-gradient(#f5a623, #f5a623) 100% 100% / 26px 3px no-repeat, linear-gradient(#f5a623, #f5a623) 100% 100% / 3px 26px no-repeat; }
+  .gallery figure.on .grid, .gallery figure.on .fr { opacity: 1; transition-delay: .3s; }
+  .gallery figure.on::after { display: none; }
+  .gallery figure.on .tag { top: 28px; left: 28px; }
+  .gallery figure.on .num { top: 26px; right: 28px; }
+  .gallery figure.on figcaption, .gallery .t1.on figcaption { padding: 0 34px 34px; }
   .gallery figcaption { white-space: nowrap; font-size: 24px; padding: 0 24px 24px; }
   .gallery .t1 figcaption { font-size: 24px; padding: 0 24px 24px; }
   .gallery .t1 .num { font-size: 40px; }
@@ -1273,6 +1286,7 @@ enquiry.addEventListener("submit", async e => {
   const figs = [...document.querySelectorAll(".gallery figure")];
   const open = f => figs.forEach(x => x.classList.toggle("on", x === f));
   figs.forEach(f => {
+    f.insertAdjacentHTML("beforeend", '<i class="tn"></i><i class="grid"></i><i class="fr"></i>');
     f.tabIndex = 0;
     f.addEventListener("mouseenter", () => open(f));
     f.addEventListener("click", () => open(f));
