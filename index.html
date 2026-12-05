@@ -181,6 +181,30 @@
   .g-go i { font-style: normal; transition: transform .3s var(--ease); }
   .g-cta:hover .g-go i { transform: translateX(6px); }
 
+  /* Clients gallery as expanding panels: the active building opens wide, the rest stay as strips */
+  .gallery { display: flex; flex-wrap: wrap; gap: 8px; }
+  .gallery figure { flex: 1 1 0; min-width: 0; height: 480px; cursor: pointer; transition: flex-grow .6s var(--ease), height .5s var(--ease); }
+  .gallery figure.on { flex-grow: 6; cursor: default; }
+  .gallery figure:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .gallery .t1 img { animation: none; }
+  .gallery figure:not(.on) img { filter: brightness(.72) saturate(.7); }
+  .gallery figure:not(.on):hover img { filter: brightness(.9) saturate(1); }
+  .gallery figcaption { white-space: nowrap; font-size: 24px; padding: 0 24px 24px; }
+  .gallery .t1 figcaption { font-size: 24px; padding: 0 24px 24px; }
+  .gallery .t1 .num { font-size: 40px; }
+  .gallery figcaption, .gallery .tag { transition: opacity .35s .2s, transform .45s var(--ease); }
+  .gallery figure:not(.on) .tag { opacity: 0 !important; transition-delay: 0s; }
+  .gallery .g-cta { flex: 0 0 100%; flex-direction: row; align-items: center; gap: 28px; margin-top: 6px; }
+  @media (min-width: 901px) { .gallery figure:not(.on) figcaption { opacity: 0 !important; transition-delay: 0s; } }
+  @media (max-width: 900px) {
+    .gallery { flex-direction: column; flex-wrap: nowrap; }
+    .gallery figure { flex: none; height: 64px; }
+    .gallery figure.on { height: 360px; }
+    .gallery figure:not(.on) figcaption small { display: none; }
+    .gallery figure:not(.on) figcaption { padding-bottom: 20px; }
+    .gallery .g-cta { flex: none; flex-direction: column; align-items: flex-start; gap: 18px; }
+  }
+
   /* gallery reveal: curtain wipe with image settling */
   .js .reveal[data-r="wipe"] { opacity: 1; transform: none; clip-path: inset(100% 0 0 0); transition: clip-path 1s var(--ease) var(--d, 0ms); }
   .js .reveal[data-r="wipe"] img { transform: scale(1.3); transition: transform 1.2s var(--ease) var(--d, 0ms); }
@@ -1243,6 +1267,19 @@ enquiry.addEventListener("submit", async e => {
     try { window.hcaptcha && hcaptcha.reset(); } catch (e) {} // each token works once
   }
 });
+
+// Clients gallery: open the panel that is pointed at, tapped or focused
+(function () {
+  const figs = [...document.querySelectorAll(".gallery figure")];
+  const open = f => figs.forEach(x => x.classList.toggle("on", x === f));
+  figs.forEach(f => {
+    f.tabIndex = 0;
+    f.addEventListener("mouseenter", () => open(f));
+    f.addEventListener("click", () => open(f));
+    f.addEventListener("focus", () => open(f));
+  });
+  if (figs[0]) open(figs[0]);
+})();
 
 // How we work: play the four steps as a looping flow while the section is on screen
 (function () {
