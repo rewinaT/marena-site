@@ -763,6 +763,66 @@
   .svc-note .btn { flex: none; padding: 12px 20px; font-size: 15px; }
   @media (max-width: 900px) { .svc-note { flex-wrap: wrap; padding: 20px; gap: 14px 16px; } .svc-note div { flex: 1 1 200px; } }
 
+  /* How we work: a building with one floor per step and an elevator that rides between them */
+  .hw { display: grid; grid-template-columns: minmax(300px, .8fr) 1.2fr; gap: 56px; align-items: center; --fh: 88px; }
+  .tower { position: relative; max-width: 440px; }
+  .roof { position: relative; height: 24px; margin: 0 22% 0 calc(54px + 6%); background: #14294a; border: 2px solid rgba(125,180,238,.35); border-bottom: 0; }
+  .roof::before { content: ""; position: absolute; left: 22%; bottom: 100%; width: 2px; height: 26px; background: rgba(125,180,238,.5); }
+  .roof::after { content: ""; position: absolute; left: calc(22% - 3px); bottom: calc(100% + 24px); width: 8px; height: 8px; border-radius: 50%; background: #f5a623; animation: ping 2s infinite; }
+  .floors { position: relative; padding-left: 54px; background: #0f1f33; border: 2px solid rgba(125,180,238,.35); }
+  .shaft { position: absolute; left: 0; top: 0; bottom: 0; width: 54px; background: #0a1626; border-right: 2px solid rgba(125,180,238,.35); }
+  .shaft::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: rgba(125,180,238,.25); }
+  .car { position: absolute; left: 11px; width: 30px; height: 38px; bottom: calc(var(--n) * var(--fh) + (var(--fh) - 38px) / 2); transition: bottom 1.4s cubic-bezier(.6,0,.3,1);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 32'%3E%3Crect x='1' y='1' width='24' height='30' rx='3' fill='%230b2a52'/%3E%3Crect x='9' y='3.500' width='8' height='3' rx='1.500' fill='%23f5a623'/%3E%3Crect x='4' y='9' width='8.300' height='19' fill='%239cc3ee'/%3E%3Crect x='13.700' y='9' width='8.300' height='19' fill='%239cc3ee'/%3E%3Crect x='4' y='9' width='8.300' height='5' fill='%23e9f1fa'/%3E%3Crect x='13.700' y='9' width='8.300' height='5' fill='%23e9f1fa'/%3E%3C/svg%3E") center / contain no-repeat; filter: drop-shadow(0 0 8px rgba(245,166,35,.45)); }
+  .floor { position: relative; display: flex; align-items: center; gap: 14px; width: 100%; height: var(--fh); padding: 0 110px 0 18px; border: 0; border-top: 1px solid var(--line); background: none;
+    color: var(--ink-soft); font: inherit; font-weight: 700; font-size: 16.5px; line-height: 1.3; text-align: left; cursor: pointer; transition: background .5s, color .3s; }
+  .floor:first-of-type { border-top: 0; }
+  .floor em { flex: none; font-style: normal; font-family: "Archivo", sans-serif; font-size: 26px; font-weight: 800; color: transparent; -webkit-text-stroke: 1.3px rgba(125,180,238,.65); transition: color .3s; }
+  .floor::after { content: ""; position: absolute; right: 18px; top: 50%; width: 72px; height: 24px; margin-top: -12px; background: linear-gradient(90deg, rgba(125,180,238,.2) 0 12px, transparent 12px) 0 0 / 20px 100%; transition: opacity .4s; }
+  .floor:hover { color: #fff; }
+  .floor.done em { color: rgba(125,180,238,.65); }
+  .floor.on { color: #fff; background: linear-gradient(90deg, rgba(30,99,176,.55), rgba(30,99,176,.12)); }
+  .floor.on em { color: #fff; -webkit-text-stroke-color: #fff; }
+  .floor.on::after, .floor.done::after { background-image: linear-gradient(90deg, #f5a623 0 12px, transparent 12px); }
+  .floor.done::after { opacity: .45; }
+  .floor:focus-visible { outline: 3px solid var(--sky); outline-offset: -3px; }
+  .ground { height: 10px; margin: 0 -16px; background: #14294a; }
+  .hw .steps { grid-template-columns: 1fr; gap: 20px; }
+  .hw .step { display: block; position: relative; padding: 0 32px 32px; background: #11233a; border: 1px solid var(--line); overflow: hidden; }
+  .hw .step::before, .hw .step::after { display: none; }
+  .hw .step .sart { display: grid; place-items: center; height: 200px; margin: 0 -32px; background: #14294a; opacity: 1; filter: none; }
+  .hw .step .sart svg { height: 164px; }
+  .hw .step i { position: absolute; left: 32px; top: 172px; grid-row: auto; }
+  .hw .step h3 { margin: 48px 0 10px; font-size: 24px; }
+  .hw .step h3, .hw .step p { grid-column: auto; }
+  .hw .step p { font-size: 16.5px; }
+  .js .hw .step { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .45s, transform .6s var(--ease), visibility 0s .45s; }
+  .js .hw .step.on { opacity: 1; visibility: visible; transform: none; transition-delay: .15s, .15s, 0s; }
+  .got { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 20px; padding: 9px 14px; background: rgba(125,180,238,.1); border-left: 3px solid var(--sky); }
+  .got small { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--sky); }
+  .got b { font-size: 15.5px; font-weight: 700; }
+  .hw-start { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 44px; padding: 24px 28px; background: #11233a; border: 1px solid var(--line); }
+  .hw-start::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(var(--blue), var(--sky)); }
+  .hw-start > div:first-child { flex: 1 1 320px; }
+  .hw-start b { display: block; font-size: 20px; font-weight: 800; }
+  .hw-start span { display: block; margin-top: 4px; color: var(--ink-soft); font-size: 15.5px; }
+  .hw-start .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .hw-start .btn { padding: 12px 20px; font-size: 15px; }
+  @media (max-width: 900px) {
+    .hw { grid-template-columns: 1fr; gap: 26px; --fh: 62px; }
+    .tower { max-width: none; margin-top: 30px; }
+    .floor { font-size: 15px; padding-right: 16px; gap: 12px; }
+    .floor em { font-size: 21px; }
+    .floor::after { display: none; }
+    .hw .step { padding: 0 20px 24px; }
+    .hw .step .sart { height: 170px; margin: 0 -20px; }
+    .hw .step .sart svg { height: 138px; }
+    .hw .step i { left: 20px; top: 142px; }
+    .hw .step h3 { font-size: 21px; margin-top: 46px; }
+    .hw-start { margin-top: 30px; padding: 22px 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .car { transition: none; } .roof::after { animation: none; } }
+
   /* FAQ: icon per question, marked open state, contact card */
   .faq summary { gap: 16px; padding: 18px 14px; }
   .faq summary:hover { padding-left: 20px; }
@@ -981,24 +1041,44 @@
       <p class="eyebrow" data-i18n="proc_eyebrow">How we work</p>
       <h2 data-i18n="proc_title">Four steps from the first conversation to the work</h2>
       <p class="sub" data-i18n="proc_sub">This is what happens when you start working with us.</p>
+      <div class="hw">
+        <div class="tower" style="--n:0">
+          <div class="roof" aria-hidden="true"></div>
+          <div class="floors">
+            <div class="shaft" aria-hidden="true"><span class="car"></span></div>
+            <button type="button" class="floor" data-step="3"><em>04</em><span data-i18n="p4_t">We do the work and follow up</span></button>
+            <button type="button" class="floor" data-step="2"><em>03</em><span data-i18n="p3_t">We sign an agreement</span></button>
+            <button type="button" class="floor" data-step="1"><em>02</em><span data-i18n="p2_t">We study the building</span></button>
+            <button type="button" class="floor" data-step="0"><em>01</em><span data-i18n="p1_t">We meet</span></button>
+          </div>
+          <div class="ground" aria-hidden="true"></div>
+        </div>
       <ol class="steps">
         <li class="step"><div class="sart"><svg viewBox="0 0 240 130" aria-hidden="true"><circle cx="120" cy="62" r="56" fill="#e9f1fa"/><ellipse cx="120" cy="119" rx="100" ry="7" fill="#d3e2f3"/>
 <rect x="50" y="22" width="50" height="96" rx="8" fill="#134480"/><rect x="55" y="32" width="40" height="70" fill="#cfe2f7"/><rect x="60" y="41" width="22" height="8" rx="4" fill="#1e63b0"/><rect x="68" y="55" width="22" height="8" rx="4" fill="#fff"/><rect x="60" y="69" width="18" height="8" rx="4" fill="#1e63b0"/><circle cx="75" cy="110" r="3" fill="#9cc3ee"/>
 <g class="lift pop"><rect x="118" y="24" width="80" height="44" rx="8" fill="#1e63b0"/><path d="M132 66l-6 16 20-16z" fill="#1e63b0"/><circle class="dot" cx="143" cy="46" r="4.5" fill="#fff"/><circle class="dot d2" cx="158" cy="46" r="4.5" fill="#fff"/><circle class="dot d3" cx="173" cy="46" r="4.5" fill="#fff"/></g>
-<g class="pop p2"><rect x="140" y="80" width="58" height="30" rx="7" fill="#f5a623"/><path d="M186 108l8 11-20-11z" fill="#f5a623"/><rect x="150" y="89" width="38" height="4" rx="2" fill="#fff"/><rect x="150" y="98" width="24" height="4" rx="2" fill="#fff"/></g></svg></div><i aria-hidden="true">01</i><h3 data-i18n="p1_t">We meet</h3><p data-i18n="p1_d">Tell us about your building by phone, WhatsApp or the form. We arrange a meeting to understand what you need.</p></li>
+<g class="pop p2"><rect x="140" y="80" width="58" height="30" rx="7" fill="#f5a623"/><path d="M186 108l8 11-20-11z" fill="#f5a623"/><rect x="150" y="89" width="38" height="4" rx="2" fill="#fff"/><rect x="150" y="98" width="24" height="4" rx="2" fill="#fff"/></g></svg></div><i aria-hidden="true">01</i><h3 data-i18n="p1_t">We meet</h3><p data-i18n="p1_d">Tell us about your building by phone, WhatsApp or the form. We arrange a meeting to understand what you need.</p><span class="got"><small data-i18n="got_l">You receive</small><b data-i18n="rc1">A meeting</b></span></li>
         <li class="step"><div class="sart"><svg viewBox="0 0 240 130" aria-hidden="true"><defs><pattern id="win5" x="66" y="40" width="16" height="17" patternUnits="userSpaceOnUse"><rect width="9" height="10" fill="#9cc3ee"/></pattern></defs><circle cx="120" cy="62" r="56" fill="#e9f1fa"/><ellipse cx="120" cy="119" rx="100" ry="7" fill="#d3e2f3"/>
 <rect x="56" y="30" width="62" height="88" fill="#134480"/><rect x="50" y="24" width="74" height="8" fill="#0b2a52"/><rect x="66" y="40" width="42" height="61" fill="url(#win5)"/><rect x="82" y="57" width="9" height="10" fill="#f5a623"/><rect x="80" y="104" width="14" height="14" fill="#0b2a52"/>
-<g class="lift scan"><circle cx="146" cy="62" r="27" fill="#fff" stroke="#1e63b0" stroke-width="6"/><rect x="132" y="62" width="7" height="14" fill="#9cc3ee"/><rect x="143" y="54" width="7" height="22" fill="#1e63b0"/><rect x="154" y="46" width="7" height="30" fill="#f5a623"/><path d="M166 82l22 22" stroke="#1e63b0" stroke-width="9" stroke-linecap="round"/></g></svg></div><i aria-hidden="true">02</i><h3 data-i18n="p2_t">We study the building</h3><p data-i18n="p2_d">We survey local rents and the mix of businesses that suits the building, then present our proposal.</p></li>
+<g class="lift scan"><circle cx="146" cy="62" r="27" fill="#fff" stroke="#1e63b0" stroke-width="6"/><rect x="132" y="62" width="7" height="14" fill="#9cc3ee"/><rect x="143" y="54" width="7" height="22" fill="#1e63b0"/><rect x="154" y="46" width="7" height="30" fill="#f5a623"/><path d="M166 82l22 22" stroke="#1e63b0" stroke-width="9" stroke-linecap="round"/></g></svg></div><i aria-hidden="true">02</i><h3 data-i18n="p2_t">We study the building</h3><p data-i18n="p2_d">We survey local rents and the mix of businesses that suits the building, then present our proposal.</p><span class="got"><small data-i18n="got_l">You receive</small><b data-i18n="rc2">Our proposal</b></span></li>
         <li class="step"><div class="sart"><svg viewBox="0 0 240 130" aria-hidden="true"><circle cx="120" cy="62" r="56" fill="#e9f1fa"/><ellipse cx="120" cy="119" rx="100" ry="7" fill="#d3e2f3"/>
 <rect x="66" y="16" width="84" height="102" fill="#fff" stroke="#134480" stroke-width="3.5"/><rect x="78" y="30" width="44" height="5" fill="#134480"/><rect x="78" y="44" width="60" height="3.5" fill="#9cc3ee"/><rect x="78" y="54" width="60" height="3.5" fill="#9cc3ee"/><rect x="78" y="64" width="42" height="3.5" fill="#9cc3ee"/>
 <path class="sig" pathLength="1" d="M78 98c6-12 9 7 15-2s7 5 16-5" fill="none" stroke="#1e63b0" stroke-width="3" stroke-linecap="round"/><rect x="78" y="104" width="34" height="2" fill="#134480"/>
 <g class="pop seal"><circle cx="130" cy="96" r="12" fill="#f5a623"/><path d="M124 96l4.500 4.500 8-9" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
-<g class="lift pen"><path d="M192 26l-44 58" stroke="#134480" stroke-width="11" stroke-linecap="round"/><path d="M192 26l-9 12" stroke="#f5a623" stroke-width="11" stroke-linecap="round"/><path d="M144.500 79.500l7.500 5.500-11 8z" fill="#0b2a52"/></g></svg></div><i aria-hidden="true">03</i><h3 data-i18n="p3_t">We sign an agreement</h3><p data-i18n="p3_d">You choose the services, for the whole building or part of it. The fee is agreed with you and we work under a signed agreement.</p></li>
+<g class="lift pen"><path d="M192 26l-44 58" stroke="#134480" stroke-width="11" stroke-linecap="round"/><path d="M192 26l-9 12" stroke="#f5a623" stroke-width="11" stroke-linecap="round"/><path d="M144.500 79.500l7.500 5.500-11 8z" fill="#0b2a52"/></g></svg></div><i aria-hidden="true">03</i><h3 data-i18n="p3_t">We sign an agreement</h3><p data-i18n="p3_d">You choose the services, for the whole building or part of it. The fee is agreed with you and we work under a signed agreement.</p><span class="got"><small data-i18n="got_l">You receive</small><b data-i18n="rc3">A signed agreement</b></span></li>
         <li class="step"><div class="sart"><svg viewBox="0 0 240 130" aria-hidden="true"><defs><pattern id="win6" x="54" y="38" width="16" height="17" patternUnits="userSpaceOnUse"><rect width="9" height="10" fill="#9cc3ee"/></pattern></defs><circle cx="120" cy="62" r="56" fill="#e9f1fa"/><ellipse cx="120" cy="119" rx="100" ry="7" fill="#d3e2f3"/>
 <rect x="46" y="28" width="58" height="90" fill="#134480"/><rect x="40" y="22" width="70" height="8" fill="#0b2a52"/><rect x="54" y="38" width="42" height="61" fill="url(#win6)"/><rect x="70" y="72" width="9" height="10" fill="#f5a623"/><rect x="68" y="104" width="14" height="14" fill="#0b2a52"/>
 <g class="lift"><rect x="126" y="34" width="62" height="76" fill="#fff" stroke="#134480" stroke-width="3.500"/><rect x="146" y="28" width="22" height="11" fill="#f5a623"/><g fill="none" stroke="#1e63b0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="tk" pathLength="1" d="M135 56l4 4 7-8"/><path class="tk tk2" pathLength="1" d="M135 73l4 4 7-8"/><path class="tk tk3" pathLength="1" d="M135 90l4 4 7-8"/></g><rect x="152" y="54" width="28" height="4" fill="#9cc3ee"/><rect x="152" y="71" width="22" height="4" fill="#9cc3ee"/><rect x="152" y="88" width="26" height="4" fill="#9cc3ee"/></g>
-<g class="spin"><circle cx="196" cy="106" r="12" fill="none" stroke="#f5a623" stroke-width="7" stroke-dasharray="4.710 4.710"/><circle cx="196" cy="106" r="10" fill="#f5a623"/><circle cx="196" cy="106" r="4" fill="#fff"/></g></svg></div><i aria-hidden="true">04</i><h3 data-i18n="p4_t">We do the work and follow up</h3><p data-i18n="p4_d">Our team organises, leases, sells or manages as agreed, and keeps checking that the work is delivered.</p></li>
+<g class="spin"><circle cx="196" cy="106" r="12" fill="none" stroke="#f5a623" stroke-width="7" stroke-dasharray="4.710 4.710"/><circle cx="196" cy="106" r="10" fill="#f5a623"/><circle cx="196" cy="106" r="4" fill="#fff"/></g></svg></div><i aria-hidden="true">04</i><h3 data-i18n="p4_t">We do the work and follow up</h3><p data-i18n="p4_d">Our team organises, leases, sells or manages as agreed, and keeps checking that the work is delivered.</p><span class="got"><small data-i18n="got_l">You receive</small><b data-i18n="rc4">Follow-up checks</b></span></li>
       </ol>
+      </div>
+      <div class="hw-start">
+        <div><b data-i18n="hw_start_t">Ready for step 1?</b><span data-i18n="p1_d">Tell us about your building by phone, WhatsApp or the form. We arrange a meeting to understand what you need.</span></div>
+        <div class="row">
+          <a class="btn" href="https://wa.me/251911714355" target="_blank" rel="noopener" data-i18n="faq_wa">WhatsApp</a>
+          <a class="btn ghost" href="#enquiry" data-i18n="gcta_b">Request a consultation</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1241,6 +1321,7 @@ const am = {
   proc_eyebrow: "የአሰራር ሂደታችን",
   proc_title: "ከመጀመሪያው ውይይት እስከ ስራው ድረስ አራት ደረጃዎች",
   proc_sub: "ከእኛ ጋር መስራት ሲጀምሩ የሚከናወኑት ደረጃዎች እነዚህ ናቸው።",
+  got_l: "የሚያገኙት", rc1: "የቀጠሮ ውይይት", rc2: "የእኛ ሀሳብ", rc3: "የተፈረመ ውል", rc4: "የስራ ክትትል", hw_start_t: "ለመጀመሪያው ደረጃ ዝግጁ ነዎት?",
   p1_t: "እንገናኛለን", p1_d: "ስለ ህንፃዎ በስልክ፣ በዋትስአፕ ወይም በቅፁ ይንገሩን። ፍላጎትዎን ለመረዳት ቀጠሮ እንይዛለን።",
   p2_t: "ህንፃውን እናጠናለን", p2_d: "የአካባቢውን የኪራይ ዋጋና ለህንፃው የሚስማማውን የንግድ ዘርፍ ስብጥር አጥንተን ሀሳባችንን እናቀርባለን።",
   p3_t: "ውል እንፈራረማለን", p3_d: "የሚፈልጉትን አገልግሎት ለሙሉ ህንፃው ወይም ለከፊሉ ይመርጣሉ። ክፍያው በውይይት ይወሰናል፤ ስራውንም በተፈረመ ውል መሰረት እንሰራለን።",
@@ -1427,7 +1508,7 @@ const $$ = s => [...document.querySelectorAll(s)];
   ["#services .eyebrow, #services h2, #services .sub", 90],
   [".service", 110],
   ["#process .eyebrow, #process h2, #process .sub", 90],
-  [".step", 140],
+  [".hw, .hw-start", 0],
   [".faq-head > *", 90],
   [".faq-list", 0],
   ["#clients > .wrap > .eyebrow, #clients h2, #clients .sub", 90],
@@ -1597,28 +1678,29 @@ document.querySelectorAll(".ask[data-svc]").forEach(a => a.addEventListener("cli
   if (figs[0]) open(figs[0]);
 })();
 
-// How we work: play the four steps as a looping flow while the section is on screen
+// How we work: a building whose elevator rides up one floor per step while the section is on screen
 (function () {
-  const list = document.querySelector(".steps");
-  if (!list || calm) return;
-  const steps = [...list.children];
-  let i = -1, timer = 0, seen = false;
-  const show = n => { i = n; steps.forEach((s, k) => { s.classList.toggle("on", k === n); s.classList.toggle("done", k < n); }); };
-  const tick = () => show((i + 1) % steps.length);
-  const run = on => {
-    clearInterval(timer); timer = 0;
-    if (!on || document.hidden) return;
-    list.classList.add("run");
-    if (i < 0) tick();
-    timer = setInterval(tick, 3400);
+  const hw = document.querySelector(".hw");
+  if (!hw) return;
+  const tower = hw.querySelector(".tower"), steps = [...hw.querySelectorAll(".step")], floors = [...hw.querySelectorAll(".floor")];
+  let i = -1, timer = 0, seen = false, held = false;
+  const show = n => {
+    i = n; tower.style.setProperty("--n", n);
+    steps.forEach((s, k) => { s.classList.toggle("on", k === n); s.classList.toggle("done", k < n); });
+    floors.forEach(f => { const k = +f.dataset.step; f.classList.toggle("on", k === n); f.classList.toggle("done", k < n); f.setAttribute("aria-pressed", k === n); });
   };
-  new IntersectionObserver(es => { seen = es[0].isIntersecting; run(seen); }, { threshold: 0.35 }).observe(list);
-  document.addEventListener("visibilitychange", () => run(seen));
-  // pointing at a step shows it and holds the flow there
-  steps.forEach((s, k) => {
-    s.addEventListener("mouseenter", () => { clearInterval(timer); timer = 0; if (k !== i) show(k); });
-    s.addEventListener("mouseleave", () => run(seen));
-  });
+  const run = () => {
+    clearInterval(timer); timer = 0;
+    if (calm || !seen || held || document.hidden) return;
+    timer = setInterval(() => show((i + 1) % steps.length), 4200);
+  };
+  show(0);
+  floors.forEach(f => f.addEventListener("click", () => { show(+f.dataset.step); run(); }));
+  // pointing at the section holds the current step
+  hw.addEventListener("mouseenter", () => { held = true; run(); });
+  hw.addEventListener("mouseleave", () => { held = false; run(); });
+  new IntersectionObserver(es => { seen = es[0].isIntersecting; run(); }, { threshold: 0.3 }).observe(hw);
+  document.addEventListener("visibilitychange", run);
 })();
 
 // Living gradient behind the hero and the contact section: simplex-noise colour fields drawn with WebGL.
