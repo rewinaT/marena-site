@@ -719,6 +719,34 @@
   }
   @media (prefers-reduced-motion: reduce) { .sky .tw { animation: none; } }
 
+  /* About: partner chips, certificate-style licence card, motto band */
+  .pt-title { margin: 26px 0 12px; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--sky); }
+  .partners { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .partners li { display: inline-flex; align-items: center; gap: 9px; padding: 9px 14px; background: #11233a; border: 1px solid var(--line); font-size: 15px; font-weight: 600; color: var(--ink); transition: border-color .3s, translate .3s var(--ease); }
+  .partners li:hover { border-color: var(--blue); translate: 0 -3px; }
+  .partners svg { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--sky); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .licence { position: relative; display: grid; grid-template-columns: 72px 1fr; gap: 20px; align-items: start; padding: 26px 26px 24px; background: #11233a; }
+  .licence::before { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 4px; background: linear-gradient(90deg, var(--blue), var(--sky)); }
+  .seal svg { display: block; width: 72px; height: 72px; }
+  .seal .ring { transform-origin: 50% 50%; animation: spin 24s linear infinite; }
+  .licence h3 { font-size: 17px; line-height: 1.4; margin-bottom: 12px; }
+  .licence li { padding-left: 26px; margin-bottom: 8px; }
+  .licence li::before { top: .28em; width: 14px; height: 14px; background: var(--sky); clip-path: polygon(8% 52%, 22% 38%, 40% 58%, 78% 16%, 92% 30%, 40% 86%); }
+  .licence p { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); letter-spacing: .02em; }
+  .motto-band { margin-top: 64px; }
+  .motto { position: relative; margin: 0; padding: 44px 32px 38px; border-left: 0; text-align: center; font-size: 26px; font-weight: 800; line-height: 1.45; color: #fff;
+    background: linear-gradient(135deg, rgba(30,99,176,.35), rgba(19,68,128,.18)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .motto::before { content: "\201C"; position: absolute; left: 50%; top: -28px; width: 56px; height: 56px; margin-left: -28px; display: grid; place-items: center; padding-top: 14px; box-sizing: border-box;
+    background: var(--blue); color: #fff; font: 800 44px/1 "Archivo", serif; clip-path: polygon(0 0, 78% 0, 100% 22%, 100% 100%, 0 100%); }
+  .motto small { font-size: 16px; color: var(--ink-soft); margin-top: 10px; }
+  @media (prefers-reduced-motion: reduce) { .seal .ring { animation: none; } }
+  @media (max-width: 900px) {
+    .licence { grid-template-columns: 1fr; gap: 14px; padding: 24px 20px 22px; }
+    .seal svg { width: 60px; height: 60px; }
+    .motto-band { margin-top: 44px; }
+    .motto { font-size: 21px; padding: 40px 18px 30px; }
+  }
+
   /* FAQ: icon per question, marked open state, contact card */
   .faq summary { gap: 16px; padding: 18px 14px; }
   .faq summary:hover { padding-left: 20px; }
@@ -818,8 +846,17 @@
         <h2 data-i18n="about_title">Organising, leasing, selling, managing and advising, in whole or in part.</h2>
         <p data-i18n="about_p1">Marena Property Solution works on commercial centres, office buildings, mixed-use buildings and residential apartments. We organise, lease, sell, manage and advise, for the whole building or part of it, according to what each owner asks for.</p>
         <p data-i18n="about_p2">Our professionals have served more than 45 small and large commercial, office and residential apartment buildings. We also carry out feasibility studies, market surveys, building management training and staff recruitment.</p>
-        <p data-i18n="about_p3">Interior designers, marketing agencies, IT and communication, technical and maintenance, and research and survey professionals work with us as partners.</p>
+        <h3 class="pt-title" data-i18n="pt_t">Our partners</h3>
+          <ul class="partners">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4M3 13a2 2 0 0 1 4 0v3h10v-3a2 2 0 0 1 4 0v5H3zM6 18v2M18 18v2"/></svg><span data-i18n="pt_1">Interior designers</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l8 5V5L7 10zM18 9a4 4 0 0 1 0 6"/></svg><span data-i18n="pt_2">Marketing agencies</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a13 13 0 0 1 18 0M6 12.500a9 9 0 0 1 12 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/></svg><span data-i18n="pt_3">IT and communication</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 6a4 4 0 0 0-5 5L4 16.500 7.500 20 13 14.500a4 4 0 0 0 5-5L15.500 12 12 8.500z"/></svg><span data-i18n="pt_4">Technical and maintenance</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M3 20h18"/><circle cx="19" cy="7" r="2"/></svg><span data-i18n="pt_5">Research and survey</span></li>
+          </ul>
         <div class="licence">
+          <div class="seal" aria-hidden="true"><svg viewBox="0 0 64 64"><circle class="ring" cx="32" cy="32" r="29" fill="none" stroke="#7db4ee" stroke-width="2" stroke-dasharray="3 5"/><circle cx="32" cy="32" r="21" fill="#1e63b0"/><path d="M22 32l7 7 13-15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div>
           <h3 data-i18n="lic_t">Licensed by the Addis Ababa City Administration Trade Bureau</h3>
           <ul>
             <li data-i18n="lic_1">Brokerage of immovable and special movable property</li>
@@ -827,11 +864,14 @@
             <li data-i18n="lic_3">Consultancy for economic development, business and investment</li>
           </ul>
           <p><span data-i18n="lic_tin">TIN</span> 0094292383 · <span data-i18n="lic_reg">Registration no.</span> BL/AA/2/0056185/2017</p>
+          </div>
         </div>
+      </div>
+    </div>
+    <div class="wrap motto-band">
         <p class="motto" lang="am">የእኛ ትጋት እርስዎ በስራዎ ውጤታማ እንደሆኑ ማድረግ ነው!!
           <small lang="en" data-i18n="motto_en">Our diligence is making sure you succeed in your work.</small>
         </p>
-      </div>
     </div>
   </section>
 
@@ -1139,6 +1179,7 @@ const am = {
   about_title: "ማደራጀት፣ ማከራየት፣ መሸጥ፣ ማስተዳደርና ማማከር፤ በሙሉ ወይም በከፊል።",
   about_p1: "ማሪና ፕሮፐርቲ ሶልሽን የንግድ ማዕከላትን፣ የቢሮ ህንፃዎችን፣ የቅይጥ አገልግሎት ህንፃዎችንና የመኖሪያ አፓርትመንቶችን በሙሉ ወይም በከፊል የማደራጀት፣ የማከራየት፣ የመሸጥ፣ የማስተዳደርና የማማከር ስራ በሚቀርበው የፍላጎት ጥያቄ መሰረት ይሰራል።",
   about_p2: "የድርጅቱ ባለሙያዎች ከ45 በላይ አነስተኛና ግዙፍ የንግድ፣ የቢሮና የመኖሪያ አፓርትመንት ህንፃዎችን በማደራጀት፣ በማከራየት፣ በማማከርና በማስተዳደር አገልግሎት ሲሰጡ ቆይተዋል። በተጨማሪም የአዋጭነት ጥናት፣ የገበያ ዳሰሳ ጥናት፣ የህንፃ ማኔጅመንት ስልጠና እና የሰራተኞች ቅጥር ስራዎችን እንሰራለን።",
+  pt_t: "የስራ አጋሮቻችን", pt_1: "ዲዛይነሮች", pt_2: "የማርኬቲንግ ኤጀንሲዎች", pt_3: "አይቲና ኮሚኒኬሽን", pt_4: "ቴክኒክና ጥገና", pt_5: "ጥናትና ዳሰሳ",
   about_p3: "ዲዛይነሮች (Interior designers)፣ የማርኬቲንግ ኤጀንሲዎች፣ የአይቲና ኮሚኒኬሽን፣ የቴክኒክና ጥገና እንዲሁም የጥናትና የዳሰሳ ባለሙያዎች የድርጅቱ የስራ አጋር በመሆን አብረውን ይሰራሉ።",
   motto_en: "",
   lic_t: "በአዲስ አበባ ከተማ አስተዳደር ንግድ ቢሮ ፈቃድ የተሰጠው",
@@ -1356,6 +1397,7 @@ const $$ = s => [...document.querySelectorAll(s)];
   [".fact", 90],
   [".about figure", 0, "left"],
   [".about > div > *", 90],
+  [".motto", 0],
   ["#services .eyebrow, #services h2, #services .sub", 90],
   [".service", 110],
   ["#process .eyebrow, #process h2, #process .sub", 90],
