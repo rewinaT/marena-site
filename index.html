@@ -689,6 +689,36 @@
   @media (max-width: 900px) { .contact-cols { grid-template-columns: 1fr; gap: 32px; } .contact-grid { gap: 10px; } }
   @media (max-width: 480px) { .contact-grid > div { padding: 20px 16px 20px 68px; } .contact .ci { left: 16px; top: 20px; width: 38px; height: 38px; } .contact li a { font-size: 16.5px; } }
 
+  /* Footer: skyline edge, link columns, licence strip */
+  .contact { padding-bottom: 190px; }
+  footer { position: relative; z-index: 3; background: #070f1a; padding: 0 0 22px; font-size: 14.5px; }
+  footer .wrap { display: block; }
+  .sky { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: 110px; display: block; pointer-events: none; }
+  .sky .tw { animation: twinkle 4s ease-in-out infinite; }
+  .sky .tw:nth-of-type(3n) { animation-delay: 1.3s; }
+  .sky .tw:nth-of-type(3n+1) { animation-delay: 2.6s; }
+  @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .15; } }
+  footer .ft { display: grid; grid-template-columns: 1.4fr .8fr 1fr 1.3fr; gap: 40px; padding-top: 44px; padding-bottom: 38px; }
+  .ft-brand img { height: 48px; width: auto; }
+  .ft-brand p { margin: 16px 0 0; max-width: 300px; line-height: 1.6; }
+  footer h4 { margin: 0 0 14px; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--sky); }
+  footer ul { list-style: none; margin: 0; padding: 0; }
+  footer li { margin-bottom: 9px; color: #c9d3de; }
+  footer a { display: inline-block; color: #c9d3de; text-decoration: none; overflow-wrap: anywhere; transition: color .2s, transform .25s var(--ease); }
+  footer a:hover { color: #fff; transform: translateX(4px); }
+  .ft-lic { display: flex; align-items: center; gap: 12px; padding: 16px 0; border-top: 1px solid var(--line); color: #a9b6c4; font-size: 13.5px; }
+  .ft-lic svg { flex: none; width: 24px; height: 24px; fill: none; stroke: var(--sky); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .ft-lic p { margin: 0; }
+  .ft-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 12px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13.5px; }
+  @media (max-width: 900px) {
+    .contact { padding-bottom: 150px; }
+    .sky { height: 84px; }
+    footer .ft { grid-template-columns: 1fr 1fr; gap: 30px 24px; padding-top: 34px; padding-bottom: 30px; }
+    .ft-brand, footer .ft > div:last-child { grid-column: 1 / -1; }
+    .ft-lic { align-items: flex-start; }
+  }
+  @media (prefers-reduced-motion: reduce) { .sky .tw { animation: none; } }
+
   /* FAQ: icon per question, marked open state, contact card */
   .faq summary { gap: 16px; padding: 18px 14px; }
   .faq summary:hover { padding-left: 20px; }
@@ -1048,9 +1078,50 @@
 </main>
 
 <footer>
+  <svg class="sky" viewBox="0 0 1600 110" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#0e2038"><rect x="-10" y="5" width="60" height="105"/><rect x="58" y="24" width="65" height="86"/><rect x="128" y="13" width="44" height="97"/><rect x="193" y="42" width="46" height="68"/><rect x="261" y="7" width="43" height="103"/><rect x="324" y="63" width="53" height="47"/><rect x="383" y="39" width="67" height="71"/><rect x="456" y="60" width="55" height="50"/><rect x="532" y="62" width="67" height="48"/><rect x="629" y="58" width="76" height="52"/><rect x="716" y="25" width="80" height="85"/><rect x="818" y="29" width="43" height="81"/><rect x="883" y="62" width="65" height="48"/><rect x="959" y="30" width="42" height="80"/><rect x="1009" y="39" width="58" height="71"/><rect x="1075" y="58" width="74" height="52"/><rect x="1171" y="30" width="59" height="80"/><rect x="1260" y="59" width="51" height="51"/><rect x="1333" y="25" width="76" height="85"/><rect x="1419" y="59" width="63" height="51"/><rect x="1503" y="29" width="44" height="81"/><rect x="1552" y="52" width="79" height="58"/></g><g fill="#070f1a"><rect x="0" y="35" width="61" height="75"/><rect x="30" y="19" width="2" height="16"/><rect x="61" y="43" width="53" height="67"/><rect x="118" y="39" width="51" height="71"/><rect x="174" y="59" width="59" height="51"/><rect x="236" y="79" width="53" height="31"/><rect x="244" y="71" width="37" height="8"/><rect x="294" y="36" width="35" height="74"/><rect x="330" y="32" width="49" height="78"/><rect x="379" y="34" width="58" height="76"/><rect x="439" y="50" width="50" height="60"/><rect x="494" y="49" width="41" height="61"/><rect x="502" y="41" width="25" height="8"/><rect x="538" y="69" width="66" height="41"/><rect x="607" y="37" width="48" height="73"/><rect x="658" y="59" width="50" height="51"/><rect x="666" y="51" width="34" height="8"/><rect x="709" y="51" width="36" height="59"/><rect x="747" y="84" width="36" height="26"/><rect x="755" y="76" width="20" height="8"/><rect x="784" y="78" width="62" height="32"/><rect x="851" y="59" width="42" height="51"/><rect x="895" y="84" width="62" height="26"/><rect x="926" y="68" width="2" height="16"/><rect x="959" y="62" width="47" height="48"/><rect x="967" y="54" width="31" height="8"/><rect x="1006" y="42" width="43" height="68"/><rect x="1053" y="32" width="35" height="78"/><rect x="1090" y="55" width="34" height="55"/><rect x="1125" y="37" width="48" height="73"/><rect x="1175" y="54" width="39" height="56"/><rect x="1183" y="46" width="23" height="8"/><rect x="1215" y="67" width="66" height="43"/><rect x="1283" y="61" width="50" height="49"/><rect x="1291" y="53" width="34" height="8"/><rect x="1335" y="28" width="61" height="82"/><rect x="1343" y="20" width="45" height="8"/><rect x="1399" y="76" width="61" height="34"/><rect x="1461" y="67" width="58" height="43"/><rect x="1524" y="47" width="64" height="63"/><rect x="1592" y="60" width="46" height="50"/><rect x="1615" y="44" width="2" height="16"/></g><rect x="27" y="43" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="7" y="54" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="7" y="65" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="27" y="65" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="7" y="76" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="27" y="76" width="4" height="5" fill="#f5a623"/><rect x="78" y="73" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="88" y="73" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="98" y="84" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="78" y="95" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="88" y="95" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="155" y="47" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="125" y="58" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="135" y="58" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="145" y="58" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="135" y="69" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect class="tw" x="145" y="69" width="4" height="5" fill="#f5a623"/><rect x="145" y="91" width="4" height="5" fill="#f5a623"/><rect x="181" y="67" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect class="tw" x="201" y="67" width="4" height="5" fill="#f5a623"/><rect x="211" y="67" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="221" y="67" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect class="tw" x="191" y="78" width="4" height="5" fill="#f5a623"/><rect x="201" y="78" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="211" y="78" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="181" y="89" width="4" height="5" fill="#f5a623"/><rect x="201" y="89" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="211" y="89" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="191" y="100" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="253" y="98" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="311" y="55" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="311" y="66" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="301" y="99" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="347" y="40" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="367" y="51" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect class="tw" x="357" y="73" width="4" height="5" fill="#f5a623"/><rect x="337" y="95" width="4" height="5" fill="#f5a623"/><rect x="386" y="42" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="426" y="42" width="4" height="5" fill="#f5a623"/><rect class="tw" x="416" y="53" width="4" height="5" fill="#f5a623"/><rect x="386" y="64" width="4" height="5" fill="#f5a623"/><rect x="406" y="75" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="426" y="75" width="4" height="5" fill="#f5a623"/><rect x="396" y="86" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="416" y="86" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="386" y="97" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect class="tw" x="406" y="97" width="4" height="5" fill="#f5a623"/><rect x="446" y="58" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect class="tw" x="476" y="80" width="4" height="5" fill="#f5a623"/><rect x="446" y="91" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="456" y="91" width="4" height="5" fill="#f5a623"/><rect x="466" y="91" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect class="tw" x="521" y="68" width="4" height="5" fill="#f5a623"/><rect class="tw" x="501" y="79" width="4" height="5" fill="#f5a623"/><rect x="521" y="79" width="4" height="5" fill="#f5a623"/><rect class="tw" x="501" y="90" width="4" height="5" fill="#f5a623"/><rect x="501" y="101" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="511" y="101" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="565" y="77" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="545" y="88" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="555" y="88" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect class="tw" x="575" y="88" width="4" height="5" fill="#f5a623"/><rect x="585" y="88" width="4" height="5" fill="#f5a623"/><rect x="555" y="99" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="585" y="99" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="614" y="56" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="614" y="67" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="644" y="67" width="4" height="5" fill="#f5a623"/><rect class="tw" x="624" y="78" width="4" height="5" fill="#f5a623"/><rect x="614" y="89" width="4" height="5" fill="#f5a623"/><rect x="644" y="89" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="614" y="100" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="624" y="100" width="4" height="5" fill="#f5a623"/><rect x="634" y="100" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="644" y="100" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect class="tw" x="695" y="67" width="4" height="5" fill="#f5a623"/><rect x="685" y="78" width="4" height="5" fill="#f5a623"/><rect x="675" y="89" width="4" height="5" fill="#f5a623"/><rect x="685" y="89" width="4" height="5" fill="#f5a623"/><rect x="695" y="100" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="736" y="59" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="716" y="70" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="726" y="81" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="726" y="92" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="801" y="97" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="811" y="97" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="821" y="97" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="878" y="67" width="4" height="5" fill="#f5a623"/><rect x="878" y="78" width="4" height="5" fill="#f5a623"/><rect class="tw" x="878" y="100" width="4" height="5" fill="#f5a623"/><rect x="932" y="92" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect class="tw" x="976" y="70" width="4" height="5" fill="#f5a623"/><rect x="996" y="70" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="976" y="81" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="996" y="81" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="986" y="92" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="1033" y="61" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="1023" y="72" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect class="tw" x="1060" y="62" width="4" height="5" fill="#f5a623"/><rect class="tw" x="1070" y="84" width="4" height="5" fill="#f5a623"/><rect x="1070" y="95" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="1097" y="85" width="4" height="5" fill="#f5a623"/><rect x="1107" y="85" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect class="tw" x="1097" y="96" width="4" height="5" fill="#f5a623"/><rect x="1152" y="45" width="4" height="5" fill="#f5a623"/><rect x="1162" y="45" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="1132" y="56" width="4" height="5" fill="#f5a623"/><rect x="1142" y="56" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="1162" y="67" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="1162" y="78" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="1132" y="89" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="1162" y="89" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="1192" y="73" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="1202" y="73" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="1192" y="84" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="1182" y="95" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="1232" y="75" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect class="tw" x="1262" y="75" width="4" height="5" fill="#f5a623"/><rect x="1242" y="86" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="1222" y="97" width="4" height="5" fill="#f5a623"/><rect x="1242" y="97" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="1310" y="69" width="4" height="5" fill="#f5a623"/><rect x="1300" y="80" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="1310" y="80" width="4" height="5" fill="#f5a623"/><rect x="1290" y="91" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="1382" y="36" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="1342" y="47" width="4" height="5" fill="#f5a623"/><rect x="1372" y="47" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="1372" y="58" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="1342" y="69" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="1352" y="69" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="1342" y="80" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="1372" y="80" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="1342" y="91" width="4" height="5" fill="#f5a623"/><rect x="1406" y="84" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="1416" y="84" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="1416" y="95" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="1426" y="95" width="4" height="5" fill="#f5a623"/><rect class="tw" x="1468" y="75" width="4" height="5" fill="#f5a623"/><rect x="1488" y="75" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="1478" y="86" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="1488" y="86" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="1498" y="86" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect class="tw" x="1508" y="97" width="4" height="5" fill="#f5a623"/><rect x="1531" y="55" width="4" height="5" fill="#f5a623"/><rect x="1541" y="66" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="1551" y="66" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="1571" y="66" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="1571" y="77" width="4" height="5" fill="#f5a623"/><rect class="tw" x="1531" y="88" width="4" height="5" fill="#f5a623"/><rect x="1551" y="88" width="4" height="5" fill="#f5a623"/><rect x="1561" y="99" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="1609" y="68" width="4" height="5" fill="#f5a623"/><rect x="1629" y="68" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect x="1619" y="79" width="4" height="5" fill="#2f6fbd" opacity=".55"/><rect class="tw" x="1609" y="90" width="4" height="5" fill="#f5a623"/><rect class="tw" x="1629" y="90" width="4" height="5" fill="#f5a623"/><rect class="tw" x="1619" y="101" width="4" height="5" fill="#f5a623"/></svg>
+  <div class="wrap ft">
+    <div class="ft-brand">
+      <img src="assets/logo-light.png" width="640" height="250" loading="lazy" alt="Marena Property Solution PLC">
+      <p data-i18n="hero_eyebrow">Building organising, leasing, sales and management consultancy</p>
+    </div>
+    <div>
+      <h4 data-i18n="ft_pages">Pages</h4>
+      <ul>
+        <li><a href="#about" data-i18n="nav_about">About</a></li>
+        <li><a href="#services" data-i18n="nav_services">Services</a></li>
+        <li><a href="#clients" data-i18n="nav_clients">Clients</a></li>
+        <li><a href="#faq" data-i18n="nav_faq">FAQ</a></li>
+        <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="nav_services">Services</h4>
+      <ul>
+        <li><a href="#services" data-i18n="o_1">Organising</a></li>
+        <li><a href="#services" data-i18n="o_2">Leasing and sales</a></li>
+        <li><a href="#services" data-i18n="o_3">Consulting</a></li>
+        <li><a href="#services" data-i18n="o_4">Management</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="nav_contact">Contact</h4>
+      <ul>
+        <li><a href="tel:+251911714355">+251 911 714355</a></li>
+        <li><a href="tel:+251984202023">+251 984 202023</a></li>
+        <li><a href="mailto:info@marenaproperties.net">info@marenaproperties.net</a></li>
+        <li data-i18n="of_d">Signal, Yeka sub-city, Addis Ababa, Ethiopia</li>
+      </ul>
+    </div>
+  </div>
   <div class="wrap">
-    <span>© <span id="yr"></span> Marena Property Solution PLC</span>
-    <span data-i18n="ft_place">Addis Ababa, Ethiopia</span>
+    <div class="ft-lic">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M9.500 9l2 2 3.500-4M8.500 14.200L7 21l5-2.500L17 21l-1.500-6.800"/></svg>
+      <p><span data-i18n="lic_t">Licensed by the Addis Ababa City Administration Trade Bureau</span> · <span data-i18n="lic_tin">TIN</span> 0094292383 · <span data-i18n="lic_reg">Registration no.</span> BL/AA/2/0056185/2017</p>
+    </div>
+    <div class="ft-bottom">
+      <span>© <span id="yr"></span> Marena Property Solution PLC</span>
+      <span data-i18n="ft_place">Addis Ababa, Ethiopia</span>
+    </div>
   </div>
 </footer>
 <button type="button" class="top" aria-label="Back to top" data-i18n-label="l_top">↑</button>
@@ -1143,7 +1214,7 @@ const am = {
   ct_sub: "የአገልግሎት ክፍያችን በመረጡት አገልግሎት ላይ ተመስርቶ ከደንበኞቻችን ጋር በውይይት ይወሰናል።",
   ct_phone: "ስልክ", ct_email: "ኢሜል", ct_office: "ቢሮ",
   of_n: "ዴማ ሆፕ ሪል እስቴት ህንፃ", of_d: "ሲግናል፣ የካ ክፍለ ከተማ፣ አዲስ አበባ፣ ኢትዮጵያ",
-  ft_place: "አዲስ አበባ፣ ኢትዮጵያ",
+  ft_place: "አዲስ አበባ፣ ኢትዮጵያ", ft_pages: "ገጾች",
   skip: "ወደ ዋናው ይዘት ይለፉ",
   ct_wa: "በዋትስአፕ ያነጋግሩን", ct_tg: "በቴሌግራም ይፃፉልን", ct_dir: "አቅጣጫ ይመልከቱ",
   ct_hours: "የስራ ሰዓት፦ ከጠዋቱ 1፡00 እስከ ምሽቱ 1፡00",
