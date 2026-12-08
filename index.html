@@ -747,6 +747,22 @@
     .motto { font-size: 21px; padding: 40px 18px 30px; }
   }
 
+  /* Services: ask button on each card, whole-or-part strip */
+  .service { display: flex; flex-direction: column; }
+  .service ul { margin-bottom: 26px; }
+  .ask { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border: 1.5px solid rgba(255,255,255,.28); color: var(--ink); font-weight: 700; font-size: 15px; text-decoration: none; transition: background .25s, border-color .25s, color .25s; }
+  .ask::after { content: "\2192"; font-family: "Archivo", sans-serif; transition: transform .3s var(--ease); }
+  .ask:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .ask:hover::after { transform: translateX(5px); }
+  .svc-note { position: relative; display: flex; align-items: center; gap: 20px; margin-top: 18px; padding: 22px 26px; background: #11233a; border: 1px solid var(--line); }
+  .svc-note::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(var(--blue), var(--sky)); }
+  .svc-note svg { flex: none; width: 34px; height: 34px; fill: none; stroke: var(--sky); color: var(--sky); stroke-width: 1.8; stroke-linejoin: round; }
+  .svc-note div { flex: 1; }
+  .svc-note b { display: block; font-size: 19px; font-weight: 800; line-height: 1.3; }
+  .svc-note span { display: block; margin-top: 3px; color: var(--ink-soft); font-size: 15.5px; }
+  .svc-note .btn { flex: none; padding: 12px 20px; font-size: 15px; }
+  @media (max-width: 900px) { .svc-note { flex-wrap: wrap; padding: 20px; gap: 14px 16px; } .svc-note div { flex: 1 1 200px; } }
+
   /* FAQ: icon per question, marked open state, contact card */
   .faq summary { gap: 16px; padding: 18px 14px; }
   .faq summary:hover { padding-left: 20px; }
@@ -896,6 +912,7 @@
             <li data-i18n="s1_c">Set up security, cleaning, maintenance and parking units, with the staff or agencies to run them.</li>
             <li data-i18n="s1_d">Prepare the management structure, HR manual, salary survey and working forms.</li>
           </ul>
+          <a class="ask" href="#enquiry" data-svc="Organising"><span data-i18n="svc_ask">Ask about this service</span></a>
         </article>
         <article class="service">
           <div class="art"><svg viewBox="0 0 320 180" aria-hidden="true"><circle cx="160" cy="92" r="80" fill="#d9e7f6"/><ellipse cx="160" cy="160" rx="134" ry="9" fill="#c6d9ef"/>
@@ -914,6 +931,7 @@
             <li data-i18n="s2_c">Bring qualified, ready tenants and buyers gathered by our firm.</li>
             <li data-i18n="s2_d">Negotiate in the building's long-term interest and present the terms to the owners for decision.</li>
           </ul>
+          <a class="ask" href="#enquiry" data-svc="Leasing and sales"><span data-i18n="svc_ask">Ask about this service</span></a>
         </article>
         <article class="service">
           <div class="art"><svg viewBox="0 0 320 180" aria-hidden="true"><circle cx="160" cy="92" r="80" fill="#d9e7f6"/><ellipse cx="160" cy="160" rx="134" ry="9" fill="#c6d9ef"/>
@@ -930,6 +948,7 @@
             <li data-i18n="s3_c">Help set up modern, efficient building management and administration.</li>
             <li data-i18n="s3_d">Plan and coordinate advertising and promotion.</li>
           </ul>
+          <a class="ask" href="#enquiry" data-svc="Consulting"><span data-i18n="svc_ask">Ask about this service</span></a>
         </article>
         <article class="service">
           <div class="art"><svg viewBox="0 0 320 180" aria-hidden="true"><defs><pattern id="win4" x="138" y="34" width="16" height="17" patternUnits="userSpaceOnUse"><rect width="9" height="10" fill="#9cc3ee"/></pattern></defs><circle cx="160" cy="92" r="80" fill="#d9e7f6"/><ellipse cx="160" cy="160" rx="134" ry="9" fill="#c6d9ef"/>
@@ -946,7 +965,13 @@
             <li data-i18n="s4_c">Check daily that the building's rules on parking, waste disposal and goods movement are kept.</li>
             <li data-i18n="s4_d">Oversee preventive maintenance of lifts, electrical boards, water tanks and generators.</li>
           </ul>
+          <a class="ask" href="#enquiry" data-svc="Management"><span data-i18n="svc_ask">Ask about this service</span></a>
         </article>
+      </div>
+      <div class="svc-note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4z"/><path d="M13 13h7v7h-7z" fill="currentColor"/></svg>
+        <div><b data-i18n="svc_note_t">Take one service or all four</b><span data-i18n="svc_note_d">For the whole building or part of it, according to what each owner asks for.</span></div>
+        <a class="btn" href="#enquiry" data-i18n="gcta_b">Request a consultation</a>
       </div>
     </div>
   </section>
@@ -1189,6 +1214,7 @@ const am = {
   lic_tin: "የግብር ከፋይ መለያ ቁ.", lic_reg: "የንግድ ምዝገባ ቁ.",
   svc_eyebrow: "ድርጅታችን የሚሰጣቸው አገልግሎቶች",
   svc_title: "ለንግድ፣ ለቢሮና ለአፓርትመንት ህንፃዎች አራት አገልግሎቶች",
+  svc_ask: "ስለዚህ አገልግሎት ይጠይቁ", svc_note_t: "አንዱን አገልግሎት ብቻ ወይም አራቱንም መውሰድ ይችላሉ", svc_note_d: "ለሙሉ ህንፃው ወይም ለከፊሉ፣ በሚቀርበው የፍላጎት ጥያቄ መሰረት።",
   svc_sub: "ስራችንን በሚታሰረው ውልና ስምምነት መሰረት በታማኝነት፣ በግልፅነትና በብቃት እንሰራለን።",
   s1_t: "የንግድ፣ የቢሮና አፓርትመንት ህንፃዎችን ማደራጀት",
   s1_a: "የአካባቢ የኪራይ ዋጋ ዳሰሳ በማድረግ አዋጪና በተከራዮች ተቀባይነት ያለው የኪራይ ዋጋ አጥንቶ ማቅረብ።",
@@ -1550,6 +1576,12 @@ enquiry.addEventListener("submit", async e => {
   };
   upd(); setInterval(upd, 60000);
 })();
+
+// Services: "Ask about this service" selects that service in the enquiry form
+document.querySelectorAll(".ask[data-svc]").forEach(a => a.addEventListener("click", () => {
+  const c = document.querySelector('.chips input[value="' + a.dataset.svc + '"]');
+  if (c) c.checked = true;
+}));
 
 // Clients gallery: open the panel that is pointed at, tapped or focused
 (function () {
