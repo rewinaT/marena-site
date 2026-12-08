@@ -823,6 +823,27 @@
   }
   @media (prefers-reduced-motion: reduce) { .car { transition: none; } .roof::after { animation: none; } }
 
+  /* Sections filled from the admin panel: available spaces and testimonials */
+  .spaces { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin-top: 40px; }
+  .space { display: flex; flex-direction: column; background: #11233a; border: 1px solid var(--line); }
+  .space img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .sbody { display: flex; flex-direction: column; gap: 8px; padding: 22px; flex: 1; }
+  .sbody h3, .sbody p { margin: 0; }
+  .sbody h3 { font-size: 20px; }
+  .sbody .where { color: var(--ink-soft); font-size: 15px; }
+  .smeta { display: flex; flex-wrap: wrap; gap: 8px; }
+  .smeta span { padding: 4px 10px; background: rgba(125,180,238,.1); font-size: 14px; font-weight: 600; }
+  .smeta .price { background: rgba(245,166,35,.14); color: #f5a623; }
+  .ask-space { margin-top: auto; padding-top: 10px; color: var(--sky); font-weight: 700; font-size: 15px; text-decoration: none; }
+  .ask-space::after { content: " \2192"; }
+  .ask-space:hover { color: #fff; }
+  .voices { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; margin-top: 40px; }
+  .voice { margin: 0; padding: 28px; background: #11233a; border: 1px solid var(--line); border-top: 3px solid var(--sky); }
+  .voice blockquote { margin: 0 0 18px; font-size: 17px; line-height: 1.6; }
+  .voice blockquote::before { content: "\201C"; display: block; height: 26px; font: 46px/1 Georgia, serif; color: var(--sky); }
+  .voice figcaption b { display: block; }
+  .voice figcaption span { color: var(--ink-soft); font-size: 14.5px; }
+
   /* FAQ: icon per question, marked open state, contact card */
   .faq summary { gap: 16px; padding: 18px 14px; }
   .faq summary:hover { padding-left: 20px; }
@@ -1449,6 +1470,153 @@ function renderTicker(l) {
     const s = document.createElement("span"); s.textContent = n; t.append(s);
   }
 }
+/* ---------- Content managed from the admin panel ---------- */
+// The server adds window.__CMS when something has been saved there; without it the page keeps its built-in content.
+const CMS = window.__CMS || {};
+let WA = "251911714355";
+const HOURS0 = { days: Array.from({ length: 7 }, () => ({ closed: false, open: "07:00", close: "19:00" })) };
+(function () {
+  const all = (q, root) => [...(root || document).querySelectorAll(q)];
+  const mk = (tag, cls, key, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (key) e.dataset.i18n = key; if (text != null) e.textContent = text; return e; };
+  const faqList = document.querySelector(".faq-list"), gallery = document.querySelector(".gallery"), faqSec = document.getElementById("faq");
+  const faqIcons = all(".qi", faqList).map(i => i.innerHTML);
+  const figs = all("figure", gallery);
+  const dir = document.querySelector(".contact-grid .dir"), mail = document.querySelector(".contact-grid a[href^='mailto:']");
+  const secOf = n => { const c = n.closest("section[id], header, footer, .hero"); return !c ? "other" : c.id || (c.classList.contains("hero") ? "hero" : c.tagName.toLowerCase()); };
+
+  // what the page shows when nothing has been changed; the admin panel starts its editors from this
+  const seen = new Set(), texts = [];
+  const note = (k, en, n) => { if (k && !seen.has(k)) { seen.add(k); texts.push({ k, en, am: am[k] || "", sec: secOf(n) }); } };
+  all("[data-i18n]").forEach(n => note(n.dataset.i18n, n.textContent, n));
+  all("[data-i18n-alt]").forEach(n => note(n.dataset.i18nAlt, n.getAttribute("alt") || "", n));
+  all("[data-i18n-label]").forEach(n => note(n.dataset.i18nLabel, n.getAttribute("aria-label") || "", n));
+  window.__defaults = {
+    use: USE, hours: HOURS0, texts,
+    buildings: { current: CURRENT.map(x => [...x]), past: PAST.map(x => [...x]) },
+    faq: all("details", faqList).map((d, i) => ({ q_en: d.querySelector("summary span").textContent, a_en: d.querySelector("p").textContent, q_am: am["q" + (i + 1)] || "", a_am: am["a" + (i + 1)] || "" })),
+    gallery: figs.map(f => {
+      const img = f.querySelector("img"), name = f.querySelector("figcaption span"), where = f.querySelector("figcaption small");
+      return { src: img.getAttribute("src"), pos: "", cur: !!f.querySelector(".tag.cur"), name_en: name.textContent, name_am: am[name.dataset.i18n] || "",
+        loc_en: where ? where.textContent : "", loc_am: where ? am[where.dataset.i18n] || "" : "", alt_en: img.alt, alt_am: am[img.dataset.i18nAlt] || "" };
+    }),
+    contact: { phones: all(".contact-grid a[href^='tel:']").map(a => a.textContent.trim()), email: mail ? mail.textContent.trim() : "", whatsapp: WA, telegram: "+251911714355", map: dir ? dir.href : "" }
+  };
+
+  // page text
+  const tx = CMS.texts;
+  if (tx) {
+    const en = tx.en || {};
+    all("[data-i18n]").forEach(n => { if (en[n.dataset.i18n]) n.textContent = en[n.dataset.i18n]; });
+    all("[data-i18n-alt]").forEach(n => { if (en[n.dataset.i18nAlt]) n.alt = en[n.dataset.i18nAlt]; });
+    all("[data-i18n-label]").forEach(n => { if (en[n.dataset.i18nLabel]) n.setAttribute("aria-label", en[n.dataset.i18nLabel]); });
+    Object.assign(am, tx.am || {});
+  }
+
+  // questions and answers
+  if (Array.isArray(CMS.faq) && CMS.faq.length) {
+    faqList.textContent = "";
+    CMS.faq.forEach((f, i) => {
+      const d = document.createElement("details"), sum = document.createElement("summary"), ic = mk("i", "qi"), n = i + 1;
+      d.setAttribute("name", "faq"); if (!i) d.open = true;
+      ic.setAttribute("aria-hidden", "true"); ic.innerHTML = faqIcons[i % faqIcons.length] || "";
+      sum.append(ic, mk("span", "", "q" + n, f.q_en)); d.append(sum, mk("p", "", "a" + n, f.a_en));
+      am["q" + n] = f.q_am || f.q_en; am["a" + n] = f.a_am || f.a_en;
+      faqList.append(d);
+    });
+  }
+
+  // building lists
+  if (CMS.buildings) {
+    CURRENT.splice(0, CURRENT.length, ...(CMS.buildings.current || []));
+    PAST.splice(0, PAST.length, ...(CMS.buildings.past || []));
+  }
+
+  // gallery photos
+  if (Array.isArray(CMS.gallery) && CMS.gallery.length) {
+    const pics = Object.fromEntries(figs.map(f => [f.querySelector("img").getAttribute("src"), f.querySelector("picture")]));
+    const cta = gallery.querySelector(".g-cta");
+    figs.forEach(f => f.remove());
+    CMS.gallery.forEach((g, i) => {
+      const n = i + 1, f = mk("figure", "t" + n);
+      let pic = pics[g.src] && pics[g.src].cloneNode(true), img;
+      if (pic) img = pic.querySelector("img");
+      else { pic = document.createElement("picture"); img = document.createElement("img"); img.src = g.src; img.loading = "lazy"; pic.append(img); }
+      img.dataset.i18nAlt = "a_g" + n; img.alt = g.alt_en || g.name_en;
+      if (g.pos) img.style.objectPosition = g.pos;
+      const num = mk("b", "num", "", String(n).padStart(2, "0")); num.setAttribute("aria-hidden", "true");
+      const cap = document.createElement("figcaption");
+      cap.append(mk("span", "", "g" + n, g.name_en));
+      if (g.loc_en) cap.append(mk("small", "", "g" + n + "w", g.loc_en));
+      f.append(pic, num, mk("em", g.cur ? "tag cur" : "tag", g.cur ? "tag_cur" : "tag_past", g.cur ? "Current client" : "Past client"), cap);
+      am["a_g" + n] = g.alt_am || g.alt_en || g.name_am || g.name_en; am["g" + n] = g.name_am || g.name_en; am["g" + n + "w"] = g.loc_am || g.loc_en;
+      gallery.insertBefore(f, cta);
+    });
+  }
+
+  // contact details
+  const c = CMS.contact;
+  if (c) {
+    WA = c.whatsapp;
+    all("ul").forEach(ul => {
+      const old = all("a[href^='tel:']", ul).map(a => a.closest("li"));
+      if (!old.length) return;
+      c.phones.forEach(ph => { const li = document.createElement("li"), a = document.createElement("a"); a.href = "tel:" + ph.replace(/[^\d+]/g, ""); a.textContent = ph; li.append(a); ul.insertBefore(li, old[0]); });
+      old.forEach(li => li.remove());
+    });
+    all("a[href^='mailto:']").forEach(a => { a.href = "mailto:" + c.email; a.textContent = c.email; });
+    all("a[href*='wa.me/']").forEach(a => { a.href = a.getAttribute("href").replace(/wa\.me\/\d+/, "wa.me/" + c.whatsapp); });
+    all("a[href*='//t.me/']").forEach(a => { a.href = "https://t.me/" + c.telegram; });
+    if (dir) dir.href = c.map;
+  }
+
+  // sections that only exist when the admin has added something to show
+  const section = (id, cls, eyebrow, title) => {
+    const sec = document.createElement("section"), w = mk("div", "wrap");
+    sec.id = id; if (cls) sec.className = cls;
+    w.append(mk("p", "eyebrow", id + "_eyebrow", eyebrow), mk("h2", "", id + "_title", title)); sec.append(w);
+    return [sec, w];
+  };
+  const spaces = (CMS.spaces || []).filter(x => x.show);
+  if (spaces.length) {
+    const [sec, w] = section("spaces", "", "Available spaces", "Spaces available now");
+    am.spaces_eyebrow = "ክፍት ቦታዎች"; am.spaces_title = "አሁን ያሉ ክፍት ቦታዎች"; am.sp_ask = "ስለዚህ ቦታ ይጠይቁ";
+    const grid = mk("div", "spaces");
+    spaces.forEach((x, i) => {
+      const k = "sp" + (i + 1), card = mk("article", "space"), body = mk("div", "sbody"), meta = mk("p", "smeta");
+      if (x.photo) { const img = document.createElement("img"); img.src = x.photo; img.loading = "lazy"; img.alt = ""; card.append(img); }
+      body.append(mk("h3", "", k + "_t", x.title_en)); am[k + "_t"] = x.title_am || x.title_en;
+      if (x.loc_en) { body.append(mk("p", "where", k + "_l", x.loc_en)); am[k + "_l"] = x.loc_am || x.loc_en; }
+      [x.size, x.floor].filter(Boolean).forEach(v => meta.append(mk("span", "", "", v)));
+      if (x.price_en) { meta.append(mk("span", "price", k + "_p", x.price_en)); am[k + "_p"] = x.price_am || x.price_en; }
+      if (meta.children.length) body.append(meta);
+      const a = mk("a", "ask-space"); a.href = "#enquiry"; a.dataset.space = x.title_en; a.append(mk("span", "", "sp_ask", "Ask about this space"));
+      body.append(a); card.append(body); grid.append(card);
+    });
+    w.append(grid); faqSec.before(sec);
+    document.addEventListener("click", e => {
+      const a = e.target.closest(".ask-space");
+      if (!a) return;
+      const chip = document.querySelector('.chips input[value="Leasing and sales"]'), msg = document.getElementById("f-msg");
+      if (chip) chip.checked = true;
+      if (msg && !msg.value) msg.value = a.dataset.space;
+    });
+  }
+  const voices = (CMS.testimonials || []).filter(x => x.show);
+  if (voices.length) {
+    const [sec, w] = section("voices", "alt", "Testimonials", "What our clients say");
+    am.voices_eyebrow = "ምስክርነቶች"; am.voices_title = "ደንበኞቻችን ምን ይላሉ";
+    const grid = mk("div", "voices");
+    voices.forEach((x, i) => {
+      const k = "tm" + (i + 1), f = mk("figure", "voice"), cap = document.createElement("figcaption");
+      f.append(mk("blockquote", "", k + "_q", x.quote_en)); am[k + "_q"] = x.quote_am || x.quote_en;
+      cap.append(mk("b", "", k + "_n", x.name_en)); am[k + "_n"] = x.name_am || x.name_en;
+      if (x.role_en) { cap.append(mk("span", "", k + "_r", x.role_en)); am[k + "_r"] = x.role_am || x.role_en; }
+      f.append(cap); grid.append(f);
+    });
+    w.append(grid); faqSec.before(sec);
+  }
+})();
+
 const nodes = [...document.querySelectorAll("[data-i18n]")];
 const en = Object.fromEntries(nodes.map(n => [n.dataset.i18n, n.textContent]));
 // translated attributes: alt text and aria-labels
@@ -1491,7 +1659,7 @@ document.getElementById("yr").textContent = new Date().getFullYear();
 {
   const ld = document.createElement("script"); ld.type = "application/ld+json";
   ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage",
-    mainEntity: [1, 2, 3, 4, 5, 6, 7, 8].map(i => ({ "@type": "Question", name: en["q" + i], acceptedAnswer: { "@type": "Answer", text: en["a" + i] } })) });
+    mainEntity: [...document.querySelectorAll(".faq-list details")].map((_, j) => j + 1).map(i => ({ "@type": "Question", name: en["q" + i], acceptedAnswer: { "@type": "Answer", text: en["a" + i] } })) });
   document.head.append(ld);
 }
 
@@ -1613,7 +1781,7 @@ enquiry.addEventListener("submit", async e => {
   if (v("message")) lines.push("", "Message:", v("message"));
   const text = lines.join("\n");
   if (e.submitter && e.submitter.dataset.via === "wa") {
-    window.open("https://wa.me/251911714355?text=" + encodeURIComponent(text), "_blank", "noopener");
+    window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(text), "_blank", "noopener");
     return;
   }
   // bots tick the hidden box or submit instantly: pretend it worked, send nothing
@@ -1622,6 +1790,10 @@ enquiry.addEventListener("submit", async e => {
   if (!captcha || !captcha.value) { show("s_cap"); return; }
   sendBtn.disabled = true; show("s_sending");
   try {
+    // keep a copy in the admin panel inbox; the email notification goes through Web3Forms as before
+    const saved = fetch("/api/enquiry", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: v("name"), phone: v("phone"), building: v("building"), service: v("service"), message: v("message"), lang: document.documentElement.lang === "am" ? "am" : "en" })
+    }).then(x => x.ok).catch(() => false);
     const r = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -1632,9 +1804,10 @@ enquiry.addEventListener("submit", async e => {
         Name: v("name"), Phone: v("phone"), Building: v("building") || "-", Service: v("service"),
         Message: v("message") || "-", Language: document.documentElement.lang === "am" ? "Amharic" : "English"
       })
-    });
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok || !j.success) throw new Error(j.message || r.status);
+    }).catch(() => null);
+    const j = r ? await r.json().catch(() => ({})) : {};
+    if ((!r || !r.ok || !j.success) && !(await saved)) throw new Error(j.message || "send");
+    if (window.__hit) window.__hit("click", "form_sent");
     show("s_ok"); enquiry.reset();
   } catch (err) {
     show("s_err");
@@ -1644,12 +1817,13 @@ enquiry.addEventListener("submit", async e => {
   }
 });
 
-// Contact: show whether the office is open right now (7:00 to 19:00, Addis Ababa time, UTC+3)
+// Contact: show whether the office is open right now (Addis Ababa time, UTC+3; hours can be changed in the admin panel)
 (function () {
   const el = document.getElementById("openNow");
   if (!el) return;
   const upd = () => {
-    const d = new Date(), h = (d.getUTCHours() + 3) % 24, open = h >= 7 && h < 19;
+    const d = new Date(Date.now() + 3 * 3600e3), day = ((CMS.hours || HOURS0).days || [])[d.getUTCDay()] || HOURS0.days[0];
+    const hm = String(d.getUTCHours()).padStart(2, "0") + ":" + String(d.getUTCMinutes()).padStart(2, "0"), open = !day.closed && hm >= day.open && hm < day.close;
     el.hidden = false;
     el.classList.toggle("is-open", open);
     el.querySelector(".o").hidden = !open;
@@ -1663,6 +1837,22 @@ document.querySelectorAll(".ask[data-svc]").forEach(a => a.addEventListener("cli
   const c = document.querySelector('.chips input[value="' + a.dataset.svc + '"]');
   if (c) c.checked = true;
 }));
+
+// Anonymous visit counts for the admin panel: no cookies, nothing personal is kept
+(function () {
+  if (!/^https?:$/.test(location.protocol) || self !== top) return;
+  const hit = (t, k) => { try { navigator.sendBeacon("/api/hit", new Blob([JSON.stringify({ t, k, lang: document.documentElement.lang, ref: document.referrer })], { type: "application/json" })); } catch (e) {} };
+  window.__hit = hit;
+  hit("view");
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a, button");
+    if (!a) return;
+    const h = a.getAttribute("href") || "";
+    const k = h.includes("wa.me/") ? "whatsapp" : h.includes("//t.me/") ? "telegram" : h.startsWith("tel:") ? "phone" : h.startsWith("mailto:") ? "email" : a.matches(".dir") ? "directions"
+      : a.matches(".ask") ? "ask_service" : a.matches(".ask-space") ? "ask_space" : a.matches(".lang button") ? "lang_" + a.dataset.lang : "";
+    if (k) hit("click", k);
+  });
+})();
 
 // Clients gallery: open the panel that is pointed at, tapped or focused
 (function () {

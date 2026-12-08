@@ -1,0 +1,17 @@
+{
+  "name": "marena-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Marena Property Solution website with its admin panel",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "build": "echo no build step"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
+}
