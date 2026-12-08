@@ -656,6 +656,33 @@
   nav a:hover, .eyebrow, .service i, .faq summary:hover, .faq details[open] summary { color: var(--sky); }
   .hero .eyebrow, .contact .eyebrow { color: var(--sky); }
   @media (max-width: 900px) { nav { background: #0c1826; box-shadow: 0 16px 28px rgba(0,0,0,.4); } }
+
+  /* FAQ: icon per question, marked open state, contact card */
+  .faq summary { gap: 16px; padding: 18px 14px; }
+  .faq summary:hover { padding-left: 20px; }
+  .faq .qi { flex: none; display: grid; place-items: center; width: 42px; height: 42px; background: var(--blue-tint); color: var(--sky); clip-path: polygon(0 0, 78% 0, 100% 22%, 100% 100%, 0 100%); transition: background .3s, color .3s; }
+  .faq .qi svg, .faq-card .ci { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .faq .qi svg { width: 22px; height: 22px; }
+  .faq details { position: relative; transition: background .3s; }
+  .faq details::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--sky); transform: scaleY(0); transform-origin: 50% 0; transition: transform .4s var(--ease); }
+  .faq details[open] { background: #11233a; }
+  .faq details[open]::before { transform: scaleY(1); }
+  .faq details[open] .qi { background: var(--blue); color: #fff; }
+  .faq details p { padding: 0 44px 24px 72px; }
+  .faq-card { position: relative; margin-top: 30px; padding: 28px 26px 26px; background: #11233a; border: 1px solid var(--line); }
+  .faq-card::before { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 4px; background: linear-gradient(90deg, var(--blue), var(--sky)); }
+  .faq-card .ci { width: 34px; height: 34px; color: var(--sky); }
+  .faq-card h3 { font-size: 21px; font-weight: 800; letter-spacing: 0; text-transform: none; color: var(--ink); margin: 10px 0 6px; }
+  .faq-card p { margin: 0 0 20px; color: var(--ink-soft); font-size: 15.5px; }
+  .faq-card .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .faq-card .btn { padding: 11px 18px; font-size: 15px; }
+  .faq-card .more { display: inline-block; margin-top: 18px; color: var(--sky); font-weight: 600; font-size: 15px; text-underline-offset: 4px; }
+  @media (max-width: 900px) {
+    .faq summary { padding: 16px 10px; gap: 12px; }
+    .faq .qi { width: 36px; height: 36px; }
+    .faq details p { padding: 0 12px 20px 58px; }
+    .faq-card { margin-top: 22px; padding: 24px 20px 22px; }
+  }
 </style>
 </head>
 <body>
@@ -883,18 +910,26 @@
       <div class="faq-head">
         <p class="eyebrow" data-i18n="faq_eyebrow">Questions and answers</p>
         <h2 data-i18n="faq_title">What building owners ask us most</h2>
-        <p class="sub" data-i18n="faq_sub">If your question is not here, talk to us and we will gladly explain.</p>
-        <a class="btn ghost" href="#contact" data-i18n="faq_cta">Ask us a question</a>
+        <div class="faq-card">
+          <svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg>
+          <h3 data-i18n="faq_card_t">Still have a question?</h3>
+          <p data-i18n="faq_sub">If your question is not here, talk to us and we will gladly explain.</p>
+          <div class="row">
+            <a class="btn" href="https://wa.me/251911714355" target="_blank" rel="noopener" data-i18n="faq_wa">WhatsApp</a>
+            <a class="btn ghost" href="https://t.me/+251911714355" target="_blank" rel="noopener" data-i18n="faq_tg">Telegram</a>
+          </div>
+          <a class="more" href="#enquiry" data-i18n="faq_cta">Ask us a question</a>
+        </div>
       </div>
       <div class="faq-list">
-        <details name="faq" open><summary><span data-i18n="q1">What kinds of buildings do you work with?</span></summary><p data-i18n="a1">Commercial centres, office buildings, mixed-use buildings and residential apartments in Addis Ababa, small and large. Our professionals have served more than 45 buildings.</p></details>
-        <details name="faq"><summary><span data-i18n="q2">Can I take only one service, or only part of my building?</span></summary><p data-i18n="a2">Yes. We organise, lease, sell, manage and advise for the whole building or part of it, according to what you ask for.</p></details>
-        <details name="faq"><summary><span data-i18n="q3">How much do you charge?</span></summary><p data-i18n="a3">The fee depends on the services you choose and is agreed in discussion with each client. Book a meeting and we will tell you what applies to your building.</p></details>
-        <details name="faq"><summary><span data-i18n="q4">Is the company licensed?</span></summary><p data-i18n="a4">Yes. Marena Property Solution PLC is licensed by the Addis Ababa City Administration Trade Bureau for property brokerage, renting of fixed property, and business and investment consultancy. The licence details are in the About section.</p></details>
-        <details name="faq"><summary><span data-i18n="q5">What does building management cover?</span></summary><p data-i18n="a5">We take over marketing, administration, part of finance, security and parking, cleaning and technical work, and hire the staff for it. We check that services run 24/7 and oversee preventive maintenance of lifts, electrical boards, water tanks and generators.</p></details>
-        <details name="faq"><summary><span data-i18n="q6">Who decides the rent and the tenants?</span></summary><p data-i18n="a6">The owner decides. We survey local rents and propose a profitable rent, negotiate in the building's long-term interest, and present the terms to the owners for decision. Lease contracts are signed with the building's owner.</p></details>
-        <details name="faq"><summary><span data-i18n="q7">My building is new and not yet let. Can you help?</span></summary><p data-i18n="a7">Yes. Our organising service prepares a building for letting: a rent survey, a study of the right mix of businesses, security, cleaning, maintenance and parking units, and the management structure. We also carry out feasibility studies.</p></details>
-        <details name="faq"><summary><span data-i18n="q8">How do I get started?</span></summary><p data-i18n="a8">Call us, message us on WhatsApp or Telegram, or fill in the form below. Our office is in the Dema Hope Real Estate building at Signal, open 7:00 AM to 7:00 PM.</p></details>
+        <details name="faq" open><summary><i class="qi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4h9v17M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3"/></svg></i><span data-i18n="q1">What kinds of buildings do you work with?</span></summary><p data-i18n="a1">Commercial centres, office buildings, mixed-use buildings and residential apartments in Addis Ababa, small and large. Our professionals have served more than 45 buildings.</p></details>
+        <details name="faq"><summary><i class="qi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4z"/><path d="M13 13h7v7h-7z" fill="currentColor"/></svg></i><span data-i18n="q2">Can I take only one service, or only part of my building?</span></summary><p data-i18n="a2">Yes. We organise, lease, sell, manage and advise for the whole building or part of it, according to what you ask for.</p></details>
+        <details name="faq"><summary><i class="qi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg></i><span data-i18n="q3">How much do you charge?</span></summary><p data-i18n="a3">The fee depends on the services you choose and is agreed in discussion with each client. Book a meeting and we will tell you what applies to your building.</p></details>
+        <details name="faq"><summary><i class="qi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M9.500 9l2 2 3.500-4M8.500 14.200L7 21l5-2.500L17 21l-1.500-6.800"/></svg></i><span data-i18n="q4">Is the company licensed?</span></summary><p data-i18n="a4">Yes. Marena Property Solution PLC is licensed by the Addis Ababa City Administration Trade Bureau for property brokerage, renting of fixed property, and business and investment consultancy. The licence details are in the About section.</p></details>
+        <details name="faq"><summary><i class="qi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></i><span data-i18n="q5">What does building management cover?</span></summary><p data-i18n="a5">We take over marketing, administration, part of finance, security and parking, cleaning and technical work, and hire the staff for it. We check that services run 24/7 and oversee preventive maintenance of lifts, electrical boards, water tanks and generators.</p></details>
+        <details name="faq"><summary><i class="qi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.6-3.600 3.200-5.500 6.500-5.500s5.900 1.900 6.500 5.500M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.800c1.900.8 3.100 2.500 3.500 5.200"/></svg></i><span data-i18n="q6">Who decides the rent and the tenants?</span></summary><p data-i18n="a6">The owner decides. We survey local rents and propose a profitable rent, negotiate in the building's long-term interest, and present the terms to the owners for decision. Lease contracts are signed with the building's owner.</p></details>
+        <details name="faq"><summary><i class="qi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg></i><span data-i18n="q7">My building is new and not yet let. Can you help?</span></summary><p data-i18n="a7">Yes. Our organising service prepares a building for letting: a rent survey, a study of the right mix of businesses, security, cleaning, maintenance and parking units, and the management structure. We also carry out feasibility studies.</p></details>
+        <details name="faq"><summary><i class="qi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M13 8l4 4-4 4"/></svg></i><span data-i18n="q8">How do I get started?</span></summary><p data-i18n="a8">Call us, message us on WhatsApp or Telegram, or fill in the form below. Our office is in the Dema Hope Real Estate building at Signal, open 7:00 AM to 7:00 PM.</p></details>
       </div>
     </div>
   </section>
@@ -1037,6 +1072,9 @@ const am = {
   faq_title: "የህንፃ ባለቤቶች ብዙ ጊዜ የሚጠይቁን ጥያቄዎች",
   faq_sub: "ጥያቄዎ እዚህ ከሌለ ያነጋግሩን፤ በደስታ እናብራራለን።",
   faq_cta: "ጥያቄ ይጠይቁን",
+  faq_card_t: "አሁንም ጥያቄ አለዎት?",
+  faq_wa: "ዋትስአፕ",
+  faq_tg: "ቴሌግራም",
   q1: "ከምን ዓይነት ህንፃዎች ጋር ትሰራላችሁ?",
   a1: "በአዲስ አበባ ከሚገኙ አነስተኛና ግዙፍ የንግድ ማዕከላት፣ የቢሮ ህንፃዎች፣ የቅይጥ አገልግሎት ህንፃዎችና የመኖሪያ አፓርትመንቶች ጋር እንሰራለን። ባለሙያዎቻችን ከ45 በላይ ህንፃዎችን አገልግለዋል።",
   q2: "አንድ አገልግሎት ብቻ ወይም ለህንፃው ከፊል ብቻ አገልግሎት ማግኘት እችላለሁ?",
