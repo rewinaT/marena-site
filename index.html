@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="am_ET">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1e63b0">
+<meta name="theme-color" content="#0c1826">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -633,6 +633,29 @@
     .g-cta { padding: 22px 20px; }
     .g-cta strong { font-size: 22px; }
   }
+
+  /* Whole page on the dark hero background */
+  :root { --ink: #f3f7fb; --ink-soft: #a9b6c4; --line: rgba(255,255,255,.14); --paper: #0c1826; --paper-alt: #0f1f33; --blue-tint: #14294a; --night: #0c1826; --sky: #7db4ee; }
+  header { background: rgba(12,24,38,.9); }
+  header.scrolled { box-shadow: 0 6px 24px rgba(0,0,0,.35); }
+  .lang button[aria-pressed="true"], .btn.ghost:hover, .skip { background: #fff; color: var(--night); }
+  .contact { background: var(--night); }
+  .contact .btn.ghost:hover, .hero .btn.ghost:hover, .hero-badge, .gallery .tag:not(.cur), #current .cart .spec { color: var(--night); }
+  .hero-badge:hover { background: #e9f1fa; }
+  .spec { background: #fff; color: var(--night); }
+  .step i { transition: background .3s, color .3s, transform .35s var(--ease); }
+  .step:hover i, .step.on i { background: #fff; color: var(--night); }
+  .clients li { background: #11233a; }
+  .clients li:hover { box-shadow: 0 18px 36px rgba(0,0,0,.4); border-color: var(--blue); }
+  .clients li:hover b, .step.on h3 { color: var(--sky); }
+  .service:hover { box-shadow: 0 22px 44px rgba(0,0,0,.45); }
+  .cart { background-color: #14294a; color: #4f93dd; --win: #0c1826; }
+  .cart em { -webkit-text-stroke-color: rgba(125,180,238,.5); }
+  .clients li:hover .cart em { color: rgba(125,180,238,.5); }
+  #current .cart { --win: var(--blue); }
+  nav a:hover, .eyebrow, .service i, .faq summary:hover, .faq details[open] summary { color: var(--sky); }
+  .hero .eyebrow, .contact .eyebrow { color: var(--sky); }
+  @media (max-width: 900px) { nav { background: #0c1826; box-shadow: 0 16px 28px rgba(0,0,0,.4); } }
 </style>
 </head>
 <body>
@@ -642,7 +665,7 @@
 
 <header>
   <div class="wrap bar">
-    <a class="brand" href="#top"><img src="assets/logo.png" width="640" height="250" alt="Marena Property Solution PLC"></a>
+    <a class="brand" href="#top"><img src="assets/logo-light.png" width="640" height="250" alt="Marena Property Solution PLC"></a>
     <nav id="nav">
       <a href="#about" data-i18n="nav_about">About</a>
       <a href="#services" data-i18n="nav_services">Services</a>
