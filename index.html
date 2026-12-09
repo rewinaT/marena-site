@@ -1293,6 +1293,28 @@
 <button type="button" class="top" aria-label="Back to top" data-i18n-label="l_top">↑</button>
 
 <script>
+(async function () {
+/* ---------- Where admin-managed content comes from ---------- */
+// On the public address the saved content is fetched from the admin address. If that cannot be reached
+// within a moment, the last copy this browser saw is used, and failing that the page's built-in content.
+const API = /^(www\.)?marenaproperties\.net$/.test(location.hostname) ? "https://admin.marenaproperties.net" : "";
+if (!window.__CMS && API) window.__CMS = await (async () => {
+  let kept = null;
+  try { kept = JSON.parse(localStorage.getItem("cms")); } catch (e) {}
+  const fresh = async wait => {
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), wait);
+    try {
+      const res = await fetch(API + "/api/public/content", { signal: ctl.signal });
+      if (!res.ok) throw new Error(res.status);
+      const data = await res.json();
+      try { localStorage.setItem("cms", JSON.stringify({ t: Date.now(), data })); } catch (e) {}
+      return data;
+    } finally { clearTimeout(timer); }
+  };
+  // a copy from the last five minutes is shown at once and renewed quietly for the next visit
+  if (kept && kept.data && Date.now() - kept.t < 300000) { fresh(8000).catch(() => {}); return kept.data; }
+  try { return await fresh(1500); } catch (e) { return (kept && kept.data) || {}; }
+})();
 const am = {
   nav_about: "ስለ እኛ", nav_services: "አገልግሎቶች", nav_clients: "ደንበኞች", nav_contact: "አድራሻ",
   hero_eyebrow: "የህንፃ ማደራጀት፣ ማከራየት፣ ሽያጭ፣ ማስተዳደርና ማኔጅመንት አማካሪ",
@@ -1477,6 +1499,7 @@ let WA = "251911714355";
 const HOURS0 = { days: Array.from({ length: 7 }, () => ({ closed: false, open: "07:00", close: "19:00" })) };
 (function () {
   const all = (q, root) => [...(root || document).querySelectorAll(q)];
+  const media = u => String(u || "").startsWith("/media/") ? API + u : u;
   const mk = (tag, cls, key, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (key) e.dataset.i18n = key; if (text != null) e.textContent = text; return e; };
   const faqList = document.querySelector(".faq-list"), gallery = document.querySelector(".gallery"), faqSec = document.getElementById("faq");
   const faqIcons = all(".qi", faqList).map(i => i.innerHTML);
@@ -1540,7 +1563,7 @@ const HOURS0 = { days: Array.from({ length: 7 }, () => ({ closed: false, open: "
       const n = i + 1, f = mk("figure", "t" + n);
       let pic = pics[g.src] && pics[g.src].cloneNode(true), img;
       if (pic) img = pic.querySelector("img");
-      else { pic = document.createElement("picture"); img = document.createElement("img"); img.src = g.src; img.loading = "lazy"; pic.append(img); }
+      else { pic = document.createElement("picture"); img = document.createElement("img"); img.src = media(g.src); img.loading = "lazy"; pic.append(img); }
       img.dataset.i18nAlt = "a_g" + n; img.alt = g.alt_en || g.name_en;
       if (g.pos) img.style.objectPosition = g.pos;
       const num = mk("b", "num", "", String(n).padStart(2, "0")); num.setAttribute("aria-hidden", "true");
@@ -1583,7 +1606,7 @@ const HOURS0 = { days: Array.from({ length: 7 }, () => ({ closed: false, open: "
     const grid = mk("div", "spaces");
     spaces.forEach((x, i) => {
       const k = "sp" + (i + 1), card = mk("article", "space"), body = mk("div", "sbody"), meta = mk("p", "smeta");
-      if (x.photo) { const img = document.createElement("img"); img.src = x.photo; img.loading = "lazy"; img.alt = ""; card.append(img); }
+      if (x.photo) { const img = document.createElement("img"); img.src = media(x.photo); img.loading = "lazy"; img.alt = ""; card.append(img); }
       body.append(mk("h3", "", k + "_t", x.title_en)); am[k + "_t"] = x.title_am || x.title_en;
       if (x.loc_en) { body.append(mk("p", "where", k + "_l", x.loc_en)); am[k + "_l"] = x.loc_am || x.loc_en; }
       [x.size, x.floor].filter(Boolean).forEach(v => meta.append(mk("span", "", "", v)));
@@ -1791,7 +1814,7 @@ enquiry.addEventListener("submit", async e => {
   sendBtn.disabled = true; show("s_sending");
   try {
     // keep a copy in the admin panel inbox; the email notification goes through Web3Forms as before
-    const saved = fetch("/api/enquiry", { method: "POST", headers: { "Content-Type": "application/json" },
+    const saved = fetch(API + "/api/enquiry", { method: "POST", headers: { "Content-Type": "text/plain" },
       body: JSON.stringify({ name: v("name"), phone: v("phone"), building: v("building"), service: v("service"), message: v("message"), lang: document.documentElement.lang === "am" ? "am" : "en" })
     }).then(x => x.ok).catch(() => false);
     const r = await fetch("https://api.web3forms.com/submit", {
@@ -1841,7 +1864,7 @@ document.querySelectorAll(".ask[data-svc]").forEach(a => a.addEventListener("cli
 // Anonymous visit counts for the admin panel: no cookies, nothing personal is kept
 (function () {
   if (!/^https?:$/.test(location.protocol) || self !== top) return;
-  const hit = (t, k) => { try { navigator.sendBeacon("/api/hit", new Blob([JSON.stringify({ t, k, lang: document.documentElement.lang, ref: document.referrer })], { type: "application/json" })); } catch (e) {} };
+  const hit = (t, k) => { try { navigator.sendBeacon(API + "/api/hit", JSON.stringify({ t, k, lang: document.documentElement.lang, ref: document.referrer })); } catch (e) {} };
   window.__hit = hit;
   hit("view");
   document.addEventListener("click", e => {
@@ -1984,6 +2007,7 @@ const spy = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) for (const id in links) links[id].classList.toggle("active", id === e.target.id);
 }), { rootMargin: "-45% 0px -50% 0px" });
 $$("main section[id]").forEach(s => spy.observe(s));
+})();
 </script>
 <script src="https://web3forms.com/client/script.js" async defer></script>
 </body>

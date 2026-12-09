@@ -8,7 +8,7 @@ const T = {
     setup_sub: "This is done once. Choose your own user name and password.", setup_code: "Setup code", pass2: "Repeat password", create: "Create account",
     setup_closed: "The admin account has not been created yet and setup is switched off on the server.", pw_rule: "At least 10 characters.", pw_mismatch: "The two passwords are not the same.",
     n_dash: "Overview", n_enq: "Enquiries", n_bld: "Buildings", n_spaces: "Available spaces", n_tm: "Testimonials", n_faq: "FAQ", n_gal: "Gallery photos", n_contact: "Contact and hours", n_text: "Page text", n_acc: "Account",
-    view_site: "Open the website", signout: "Sign out", save: "Save", saved: "Saved. The website is updated.", restore: "Restore original", restore_q: "Go back to the original built-in content for this section? Your saved changes here will be removed.",
+    view_site: "Open the website", preview: "Preview with latest changes", signout: "Sign out", save: "Save", saved: "Saved. Visitors see it within a few minutes.", restore: "Restore original", restore_q: "Go back to the original built-in content for this section? Your saved changes here will be removed.",
     restored: "Original content restored.", add: "Add", remove: "Remove", up: "Move up", down: "Move down", remove_q: "Remove this item?", english: "English", amharic: "Amharic", loading: "Loading…",
     no_defaults: "The current website content could not be read, so this editor starts empty.",
     d_help: "Visits are counted without cookies and without storing who the visitor is.", d_today: "Visits today", d_7: "Visits, last 7 days", d_30: "Visits, last 30 days", d_u30: "Visitors, last 30 days", d_new: "New enquiries",
@@ -34,7 +34,7 @@ const T = {
     setup_sub: "ይህ አንድ ጊዜ ብቻ ይደረጋል። የራስዎን የተጠቃሚ ስምና የይለፍ ቃል ይምረጡ።", setup_code: "የማዋቀሪያ ኮድ", pass2: "የይለፍ ቃሉን ይድገሙ", create: "መለያ ፍጠር",
     setup_closed: "የአስተዳዳሪ መለያ ገና አልተፈጠረም፤ ማዋቀሪያውም በሰርቨሩ ላይ ተዘግቷል።", pw_rule: "ቢያንስ 10 ፊደላት።", pw_mismatch: "ሁለቱ የይለፍ ቃላት አይመሳሰሉም።",
     n_dash: "አጠቃላይ እይታ", n_enq: "ጥያቄዎች", n_bld: "ህንፃዎች", n_spaces: "ክፍት ቦታዎች", n_tm: "ምስክርነቶች", n_faq: "ጥያቄና መልስ", n_gal: "የፎቶ ማዕከል", n_contact: "አድራሻና የስራ ሰዓት", n_text: "የገጽ ጽሑፍ", n_acc: "መለያ",
-    view_site: "ድረ-ገጹን ክፈት", signout: "ውጣ", save: "አስቀምጥ", saved: "ተቀምጧል። ድረ-ገጹ ተዘምኗል።", restore: "የመጀመሪያውን መልስ", restore_q: "ለዚህ ክፍል ወደ መጀመሪያው ይዘት ይመለስ? እዚህ ያስቀመጧቸው ለውጦች ይወገዳሉ።",
+    view_site: "ድረ-ገጹን ክፈት", preview: "ከአዳዲስ ለውጦች ጋር ቅድመ-እይታ", signout: "ውጣ", save: "አስቀምጥ", saved: "ተቀምጧል። ጎብኚዎች በጥቂት ደቂቃዎች ውስጥ ያዩታል።", restore: "የመጀመሪያውን መልስ", restore_q: "ለዚህ ክፍል ወደ መጀመሪያው ይዘት ይመለስ? እዚህ ያስቀመጧቸው ለውጦች ይወገዳሉ።",
     restored: "የመጀመሪያው ይዘት ተመልሷል።", add: "ጨምር", remove: "አስወግድ", up: "ወደ ላይ", down: "ወደ ታች", remove_q: "ይህ ይወገድ?", english: "እንግሊዝኛ", amharic: "አማርኛ", loading: "በመጫን ላይ…",
     no_defaults: "የአሁኑ የድረ-ገጽ ይዘት ሊነበብ አልቻለም፤ ስለዚህ ይህ ማስተካከያ ባዶ ሆኖ ይጀምራል።",
     d_help: "ጉብኝቶች የሚቆጠሩት ያለ ኩኪ እና የጎብኚውን ማንነት ሳይመዘግቡ ነው።", d_today: "የዛሬ ጉብኝቶች", d_7: "ጉብኝቶች፣ ባለፉት 7 ቀናት", d_30: "ጉብኝቶች፣ ባለፉት 30 ቀናት", d_u30: "ጎብኚዎች፣ ባለፉት 30 ቀናት", d_new: "አዲስ ጥያቄዎች",
@@ -91,7 +91,7 @@ const field = (label, input, cls) => h("label", { class: "f " + (cls || "") }, h
 const langButtons = () => h("div", { class: "langs" }, ["en", "am"].map(l => h("button", { type: "button", class: lang === l ? "on" : "", onclick: () => { lang = l; try { localStorage.setItem("adminLang", l); } catch (e) {} document.documentElement.lang = l; S.authed ? shell() : gate(); } }, l === "en" ? "English" : "አማርኛ")));
 
 /* ---------- state ---------- */
-const S = { authed: false, needsSetup: false, setupOpen: false, username: "", view: "dash", content: {}, defaults: null, newEnq: 0 };
+const S = { authed: false, needsSetup: false, setupOpen: false, username: "", site: "/", view: "dash", content: {}, defaults: null, newEnq: 0 };
 
 // read the built-in content of the public page (what shows when nothing has been changed)
 function loadDefaults() {
@@ -137,7 +137,7 @@ function shell() {
   const nav = h("nav", {}, NAV.map(([id, label]) => h("button", { type: "button", class: S.view === id ? "on" : "", onclick: () => { S.view = id; shell(); } }, h("span", {}, t(label)), id === "enq" && S.newEnq ? h("span", { class: "badge" }, String(S.newEnq)) : null)));
   app.replaceChildren(h("div", { class: "shell" },
     h("aside", { class: "side" }, h("img", { src: "/assets/logo-light.png", alt: "Marena" }), nav,
-      h("div", { class: "foot" }, h("a", { href: "/", target: "_blank", rel: "noopener" }, t("view_site")), langButtons(),
+      h("div", { class: "foot" }, h("a", { href: S.site, target: "_blank", rel: "noopener" }, t("view_site")), h("a", { href: "/", target: "_blank", rel: "noopener" }, t("preview")), langButtons(),
         h("button", { class: "btn ghost small", type: "button", onclick: guard(async () => { await api("POST", "logout", {}); S.authed = false; boot(); }) }, t("signout")))),
     main));
   guard(VIEWS[S.view])();

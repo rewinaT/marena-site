@@ -16,6 +16,9 @@ const ROOT = path.join(__dirname, "..");
 const PORT = +process.env.PORT || 3000;
 const SETUP_CODE = process.env.SETUP_CODE || "";
 const SESSION_DAYS = 14;
+const PUBLIC_SITE = process.env.PUBLIC_SITE || "https://marenaproperties.net";
+// pages that may read saved content and send enquiries and visit counts to this server
+const PUBLIC_ORIGINS = new Set((process.env.PUBLIC_ORIGINS || "https://marenaproperties.net,https://www.marenaproperties.net").split(",").map(x => x.trim()).filter(Boolean));
 
 /* ---------- database ---------- */
 const pool = new Pool({
@@ -80,7 +83,8 @@ function readJson(req, max) {
     req.on("error", reject);
   });
 }
-const BASE_HEADERS = { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin" };
+// this address is the admin side: keep all of it out of search engines
+const BASE_HEADERS = { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin", "X-Robots-Tag": "noindex, nofollow" };
 function send(res, status, body, headers) {
   res.writeHead(status, { ...BASE_HEADERS, ...headers });
   res.end(body);
@@ -117,7 +121,7 @@ const checkNewPassword = pw => { if (typeof pw !== "string" || pw.length < 10 ||
 
 /* ---------- public page ---------- */
 const TEMPLATE = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-const MARK = "<script>\nconst am = {";
+const MARK = "<script>\n(async function () {";
 if (!TEMPLATE.includes(MARK)) console.error("index.html: content marker not found, admin content will not show");
 function page(enc) {
   if (!pages.html) {
@@ -130,7 +134,7 @@ function page(enc) {
 }
 const MIME = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".png": "image/png", ".jpg": "image/jpeg",
   ".webp": "image/webp", ".ico": "image/x-icon", ".txt": "text/plain; charset=utf-8", ".xml": "application/xml; charset=utf-8", ".svg": "image/svg+xml" };
-const ROOT_FILES = new Set(["favicon.ico", "robots.txt", "sitemap.xml"]);
+const ROOT_FILES = new Set(["favicon.ico"]);
 function staticFile(res, dir, name, cache) {
   if (!/^[\w.-]+$/.test(name) || name.startsWith(".")) return false;
   const file = path.join(ROOT, dir, name);
@@ -163,7 +167,7 @@ async function hit(req, b) {
   if (r.rowCount) {
     await bump(day, "uniq", "all");
     let ref = "direct";
-    try { const h = new URL(String(b.ref)).hostname.replace(/^www\./, ""); if (h && h !== String(req.headers.host || "").replace(/^www\./, "")) ref = h.slice(0, 80); } catch (e) {}
+    try { const h = new URL(String(b.ref)).hostname.replace(/^www\./, ""); if (h && !h.endsWith(new URL(PUBLIC_SITE).hostname) && h !== String(req.headers.host || "")) ref = h.slice(0, 80); } catch (e) {}
     await bump(day, "ref", ref);
   }
 }
@@ -185,6 +189,15 @@ async function sweepMedia() {
 async function api(req, res, url) {
   const p = url.pathname, m = req.method;
 
+  // the public website lives on another address and may call these three
+  if (p === "/api/hit" || p === "/api/enquiry" || p === "/api/public/content") {
+    const o = req.headers.origin;
+    if (o && PUBLIC_ORIGINS.has(o)) { res.setHeader("Access-Control-Allow-Origin", o); res.setHeader("Vary", "Origin"); }
+    if (m === "OPTIONS") return send(res, 204, "", { "Access-Control-Allow-Methods": "GET, POST", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "86400" });
+  }
+  if (p === "/api/public/content" && m === "GET") {
+    return send(res, 200, JSON.stringify(dbReady ? cms : {}), { "Content-Type": "application/json; charset=utf-8", "Cache-Control": dbReady ? "public, max-age=60" : "no-store" });
+  }
   if (p === "/api/hit" && m === "POST") {
     const b = await readJson(req, 2000).catch(() => null);
     if (b && dbReady) hit(req, b).catch(e => console.error("hit:", e.message));
@@ -218,7 +231,7 @@ async function api(req, res, url) {
   if (a === "state" && m === "GET") {
     const has = (await q("select username from admin where id = 1")).rows[0];
     const ok = has ? await authed(req) : false;
-    return json(res, 200, { needsSetup: !has, setupOpen: !has && !!SETUP_CODE, authed: ok, username: ok ? has.username : "" });
+    return json(res, 200, { needsSetup: !has, setupOpen: !has && !!SETUP_CODE, authed: ok, username: ok ? has.username : "", site: PUBLIC_SITE });
   }
   if (a === "setup" && m === "POST") {
     if (limited("setup:" + ip, 5, 900000) || limited("setup:all", 30, 900000)) throw new HttpError(429, "Too many attempts. Wait 15 minutes.");
@@ -326,6 +339,7 @@ async function handle(req, res) {
   if (p.startsWith("/admin/")) { if (staticFile(res, "admin", p.slice(7), "no-cache")) return; throw new HttpError(404, "Not found"); }
   if (p.startsWith("/assets/")) { if (staticFile(res, "assets", p.slice(8), "public, max-age=604800")) return; throw new HttpError(404, "Not found"); }
   if (ROOT_FILES.has(p.slice(1))) { if (staticFile(res, "", p.slice(1), "public, max-age=3600")) return; }
+  if (p === "/robots.txt") return send(res, 200, "User-agent: *\nDisallow: /\n", { "Content-Type": MIME[".txt"] });
   if (p === "/healthz") return json(res, 200, { ok: true, db: dbReady });
   const mm = /^\/media\/(\d{1,9})$/.exec(p);
   if (mm && dbReady) {
