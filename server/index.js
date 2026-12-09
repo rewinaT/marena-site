@@ -22,7 +22,10 @@ const PUBLIC_ORIGINS = new Set((process.env.PUBLIC_ORIGINS || "https://marenapro
 
 /* ---------- database ---------- */
 const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
+  // separate PG* settings are used when the host provides them (a password with special characters can break a URL)
+  ...(process.env.PGHOST
+    ? { host: process.env.PGHOST, port: +process.env.PGPORT || 5432, database: process.env.PGDATABASE, user: process.env.PGUSER, password: process.env.PGPASSWORD }
+    : { connectionString: process.env.DATABASE_URL }),
   max: 4,
   connectionTimeoutMillis: 8000,
   ssl: process.env.PGSSLMODE === "require" ? { rejectUnauthorized: false } : undefined
